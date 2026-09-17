@@ -16,6 +16,20 @@ import { toast } from "react-toastify";
 export default function ProductCard({ product }) {
   if (!product) return null;
   const router = useRouter();
+  let displayImage = product?.mainImage || "/placeholder.png";
+  if (product?.name) {
+    const nameStr = product.name.toLowerCase();
+    if (nameStr.includes("plain")) {
+      displayImage = "/makhana-product-image/1st image.png";
+    } else if (nameStr.includes("modern")) {
+      displayImage = "/makhana-product-image/Modern Spicy Makhana 1st image.png";
+    } else if (nameStr.includes("sweet")) {
+      displayImage = "/makhana-product-image/Sweet Makhana 1st image.png";
+    } else if (nameStr.includes("fusion")) {
+      displayImage = "/makhana-product-image/Fusion Spicy makhana 1st image.webp";
+    }
+  }
+
   const [wish, setWish] = useState(false);
   const [quantity, setQuantity] = useState(1);
   
@@ -98,8 +112,8 @@ export default function ProductCard({ product }) {
           docId: product.docId,
           title: product.name,
           description: product.description,
-          image: product.mainImage,
-          mainImage: product.mainImage,
+          image: displayImage,
+          mainImage: displayImage,
           variants: product.variants || [],
           tieredDiscounts: product.tieredDiscounts || product.buyMoreSaveMore || [],
           stock: product.inStock ?? true,
@@ -127,7 +141,7 @@ export default function ProductCard({ product }) {
       const item = {
         docId: product.docId,
         name: product.name,
-        mainImage: product.mainImage,
+        mainImage: displayImage,
         selectedWeight: selectedWeight?.label,
         price: Number(selectedWeight.price),
         qty: Number(quantity),
@@ -167,7 +181,7 @@ export default function ProductCard({ product }) {
 
         sessionStorage.setItem("directCheckoutItem", JSON.stringify(checkoutPayload));
         toast.success("Redirecting to checkout...");
-        window.location.href = "/customer/checkout";
+        window.location.href = "/customer/cart";
       }
     } catch (error) {
       console.error("Action Error:", error);
@@ -176,50 +190,51 @@ export default function ProductCard({ product }) {
   };
 
   return (
-    <div className="group relative bg-white rounded-[1.5rem] overflow-hidden shadow-md hover:shadow-xl transition-all border border-gray-100 flex flex-col w-full max-w-[340px] mx-auto h-[550px]">
+    <div className="relative bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 flex flex-col w-full max-w-[340px] mx-auto h-full">
 
-      <div className="relative h-55 w-full overflow-hidden shrink-0">
+      <div className="relative aspect-[4/3] w-full overflow-hidden shrink-0 bg-stone-50">
         <Image
-          src={product?.mainImage || "/placeholder.png"}
+          src={displayImage}
           alt={product?.name}
           fill
-          className="object-center transition duration-700 group-hover:scale-105"
+          className="object-contain p-6"
           priority
         />
+        
         <button 
           onClick={handleWishlist}
-          className="absolute top-3 right-3 cursor-pointer bg-white/80 backdrop-blur-sm p-1.5 rounded-full shadow-sm z-10"
+          className="absolute top-4 right-4 cursor-pointer bg-white/90 backdrop-blur-md p-2 rounded-full shadow-sm hover:scale-110 transition-transform duration-300 z-10"
         >
-          <Heart size={16} className={wish ? "text-red-500 fill-red-500" : "text-gray-400"} />
+          <Heart size={18} className={wish ? "text-red-500 fill-red-500" : "text-gray-400 hover:text-red-400"} />
         </button>
 
         {isOutOfStock && (
-          <div className="absolute top-3 left-3 bg-red-500 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider z-10">
+          <div className="absolute top-4 left-4 bg-red-500/90 backdrop-blur-md text-white text-[10px] font-black px-3 py-1.5 rounded-full uppercase tracking-widest shadow-sm z-10">
             Out of Stock
           </div>
         )}
       </div>
 
-      <div className="p-4 flex flex-col flex-grow bg-white relative">
-        <h2 className="text-base font-black text-gray-900 leading-tight mb-1 truncate">
+      <div className="p-5 flex flex-col flex-grow bg-white relative z-20 -mt-3 rounded-t-2xl">
+        <h2 className="text-lg font-black text-gray-900 leading-tight mb-1 truncate">
           {product?.name || "Nirvana Nuts"}
         </h2>
         
-        <div className="h-12 overflow-y-auto mb-2 no-scrollbar">
-            <p className="text-[11px] text-gray-500 leading-snug">
+        <div className="h-9 overflow-hidden mb-3">
+            <p className="text-xs text-gray-500 leading-relaxed line-clamp-2">
                 {product?.description || "Premium roasted Nirvana Nuts. Nutrient-rich and perfect for a healthy crunch."}
             </p>
         </div>
 
-        <div className="grid grid-cols-4 gap-1 mb-2">
+        <div className="flex flex-wrap gap-1.5 mb-3">
           {weightVariants.map((v) => (
             <button
               key={v.label}
               onClick={() => { setSelectedWeight(v); setQuantity(1); }}
-              className={`py-1 rounded-lg text-[9px] font-black border transition-all ${
+              className={`px-3 py-1.5 rounded-xl text-[10px] font-bold transition-all duration-300 border ${
                 selectedWeight?.label === v.label
-                  ? "bg-black text-white border-black"
-                  : "bg-gray-50 text-gray-400 border-gray-100"
+                  ? "bg-gray-900 text-white border-gray-900 shadow-md shadow-gray-900/20"
+                  : "bg-gray-50 text-gray-500 border-gray-200 hover:border-gray-400 hover:bg-gray-100"
               }`}
             >
               {v.label}
@@ -227,76 +242,76 @@ export default function ProductCard({ product }) {
           ))}
         </div>
 
-        <div className="flex justify-between items-center mb-1 bg-orange-50/50 px-3 py-1 rounded-xl border border-orange-100">
+        <div className="flex justify-between items-center mb-3 bg-gradient-to-r from-orange-50 to-amber-50 px-4 py-2 rounded-2xl border border-orange-100/50">
           <div>
-            <div className="flex items-center gap-0.5">
-              <span className="text-xl font-black text-gray-900">₹{priceAfterTier}</span>
-              {tierDiscountPercent > 0 && <span className="text-[10px] text-gray-400 line-through">₹{basePrice}</span>}
+            <span className="block text-[9px] font-bold text-orange-600/70 uppercase tracking-wider mb-0.5">Rate</span>
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-2xl font-black text-gray-900 tracking-tight">₹{priceAfterTier}</span>
+              {tierDiscountPercent > 0 && <span className="text-[11px] font-medium text-gray-400 line-through">₹{basePrice}</span>}
             </div>
-            <span className="text-[8px] font-bold text-orange-600 uppercase tracking-tighter">Rate</span>
           </div>
-          <div className="text-right border-l border-orange-200 pl-3">
-            <p className="text-base font-black text-green-600">₹{totalPayable}</p>
-            <span className="text-[8px] font-bold text-gray-400 uppercase tracking-tighter">Total</span>
+          <div className="text-right border-l border-orange-200/50 pl-4">
+            <span className="block text-[9px] font-bold text-gray-400 uppercase tracking-wider mb-0.5">Total</span>
+            <p className="text-xl font-black text-emerald-600 tracking-tight">₹{totalPayable}</p>
           </div>
         </div>
 
-       <div className=" flex items-center">
+       <div className="flex items-center mb-3 h-8">
           {isMaxDiscount ? (
-            <div className="bg-green-50 border border-green-100 px-2 py-1 rounded-lg flex items-center gap-2 w-full">
-              <CheckCircle size={12} className="text-green-600" />
-              <p className="text-[9px] font-black text-green-700 uppercase">Congratulations! Your exclusive discount is now active 🎉</p>
+            <div className="bg-emerald-50/80 border border-emerald-100/50 px-2.5 py-1.5 rounded-lg flex items-center gap-2 w-full animate-pulse">
+              <CheckCircle size={12} className="text-emerald-600 shrink-0" />
+              <p className="text-[9px] font-bold text-emerald-700 uppercase tracking-wider truncate">Exclusive discount active 🎉</p>
             </div>
           ) : (nextTier && (Number(nextTier.qty || 0) - quantity > 0)) ? (
-            <div className="bg-orange-50 border border-orange-100 px-2 py-1 rounded-lg flex items-center gap-2 w-full">
-              <Tag size={12} className="text-orange-500" />
-              <p className="text-[9px] font-bold text-orange-700">
-                Add {Number(nextTier.qty || 0) - quantity} more to activate {nextTier.discount}% OFF on your order
+            <div className="bg-amber-50/80 border border-amber-100/50 px-2.5 py-1.5 rounded-lg flex items-center gap-2 w-full transition-colors hover:bg-amber-100/50">
+              <Tag size={12} className="text-amber-500 shrink-0" />
+              <p className="text-[9px] font-bold text-amber-700 truncate">
+                Add <span className="text-amber-900 font-black">{Number(nextTier.qty || 0) - quantity} more</span> to activate {nextTier.discount}% OFF
               </p>
             </div>
           ) : null}
         </div>
 
-        <div className="mt-2 space-y-1">
-          <div className="flex items-center justify-between bg-gray-100 rounded-xl p-0.5 border border-gray-200">
-            <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="w-8 h-8 flex items-center justify-center rounded-lg bg-white shadow-sm font-black text-gray-600">-</button>
-            <span className="text-[11px] font-black text-gray-800">{quantity} Pack</span>
-            <button onClick={() => setQuantity(quantity + 1)} className="w-8 h-8 flex items-center justify-center rounded-lg bg-white shadow-sm font-black text-gray-600">+</button>
+        <div className="mt-auto space-y-2">
+          <div className="flex items-center justify-between bg-gray-50 rounded-2xl p-1 border border-gray-100">
+            <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="w-10 h-8 flex items-center justify-center rounded-xl bg-white shadow-sm font-black text-gray-600 hover:text-gray-900 hover:bg-gray-50 transition-colors">-</button>
+            <span className="text-xs font-black text-gray-800 tracking-wide w-16 text-center">{quantity} Pack</span>
+            <button onClick={() => setQuantity(quantity + 1)} className="w-10 h-8 flex items-center justify-center rounded-xl bg-white shadow-sm font-black text-gray-600 hover:text-gray-900 hover:bg-gray-50 transition-colors">+</button>
           </div>
 
          {isOutOfStock ? (
           <button
             disabled
-            className="w-full py-3 rounded-xl bg-gray-100 text-gray-400 font-semibold text-xs uppercase tracking-wider border border-gray-200/60 cursor-not-allowed flex items-center justify-center gap-2"
+            className="w-full py-3.5 rounded-2xl bg-gray-100 text-gray-400 font-bold text-xs uppercase tracking-widest cursor-not-allowed flex items-center justify-center gap-2"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-gray-400 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-gray-400 animate-pulse" />
             Out Of Stock
           </button>
         ) : (
-          <div className="flex items-center gap-3 w-full">
+          <div className="flex items-center gap-2 w-full">
             <button
               onClick={() => handleAction("cart")}
               title="Add to Cart"
-              className={`p-3 rounded-xl border transition-all duration-300 relative overflow-hidden group cursor-pointer active:scale-95 ${
+              className={`p-3.5 rounded-2xl border transition-all duration-300 relative overflow-hidden cursor-pointer active:scale-95 ${
                 isMaxDiscount
                   ? "bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100"
-                  : "bg-white border-gray-200 text-gray-700 hover:border-gray-900 hover:text-gray-900 shadow-xs"
+                  : "bg-white border-gray-200 text-gray-700 hover:border-gray-900 hover:text-gray-900 shadow-sm hover:shadow"
               }`}
             >
-              <ShoppingCart size={18} className="transition-transform duration-300 group-hover:scale-110" />
+              <ShoppingCart size={18} />
               {isMaxDiscount && (
-                <span className="absolute -top-1 -right-1 flex h-2 w-2">
+                <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
                 </span>
               )}
             </button>
 
             <button
               onClick={() => handleAction("buyNow")}
-              className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-gray-900 text-white font-bold text-xs uppercase tracking-wider hover:bg-amber-600 transition-all duration-300 shadow-sm shadow-gray-900/10 active:scale-[0.98] group cursor-pointer"
+              className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-gray-900 text-white font-black text-xs uppercase tracking-widest hover:bg-amber-600 transition-all duration-300 shadow-md shadow-gray-900/20 active:scale-[0.98] cursor-pointer"
             >
-              <Zap size={14} className="fill-amber-400 text-amber-400 transition-transform duration-300 group-hover:scale-115 group-hover:rotate-12" />
+              <Zap size={14} className="fill-amber-400 text-amber-400" />
               <span>Buy Now</span>
             </button>
           </div>

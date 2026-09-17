@@ -34,7 +34,7 @@ const Footer = () => {
               <Link href="/about" className="hover:text-amber-500 transition-colors duration-200 block py-0.5">About</Link>
             </li>
             <li>
-              <Link href="/products" className="hover:text-amber-500 transition-colors duration-200 block py-0.5">Products</Link>
+              <Link href="/food-ingredients" className="hover:text-amber-500 transition-colors duration-200 block py-0.5">Products</Link>
             </li>
             <li>
               <Link href="/food-ingredients" className="hover:text-amber-500 transition-colors duration-200 block py-0.5">Food Ingredient</Link>
@@ -64,7 +64,7 @@ const Footer = () => {
               <Link href="/fusion-makhana" className="hover:text-amber-500 transition-colors duration-200 block py-0.5">Fusion Spicy Makhana</Link>
             </li>
             <li>
-              <Link href="/whey-protein" className="hover:text-amber-500 transition-colors duration-200 block py-0.5">Whey Protein</Link>
+              <Link href="/food-ingredients" className="hover:text-amber-500 transition-colors duration-200 block py-0.5">Whey Protein</Link>
             </li>
           </ul>
         </div>

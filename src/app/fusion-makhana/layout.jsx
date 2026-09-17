@@ -11,13 +11,13 @@ export const metadata = {
     "Gourmet roasted makhana",
   ],
   alternates: {
-    canonical: "https://www.nirvananuts.com/fusion-spicy-makhana",
+    canonical: "https://www.nirvananuts.com/fusion-makhana",
   },
   openGraph: {
     title: "Buy Fusion Spicy Makhana Online – Premium Roasted Snacks | Nirvana Nuts",
     description:
       "Order premium Fusion Spicy Makhana online from Nirvana Nuts. Enjoy perfectly roasted, crunchy fox nuts coated in an exciting modern spice blend.",
-    url: "https://www.nirvananuts.com/fusion-spicy-makhana",
+    url: "https://www.nirvananuts.com/fusion-makhana",
     siteName: "Nirvana Nuts",
     images: [
       {
@@ -28,7 +28,7 @@ export const metadata = {
       },
     ],
     locale: "en_IN",
-    type: "video.other", // Product details fallback layer
+    type: "website",
   },
   twitter: {
     card: "summary_large_image",

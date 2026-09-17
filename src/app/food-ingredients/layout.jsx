@@ -21,7 +21,16 @@ export const metadata = {
     title: "Premium Food Ingredients Catalogue | Nirvana Nuts",
     description: "Sourcing and supplying finest grade Makhana and industrial-grade food ingredients globally.",
     type: "website",
+    url: "https://www.nirvananuts.com/food-ingredients",
   },
+  alternates: {
+    canonical: "https://www.nirvananuts.com/food-ingredients",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Premium Food Ingredients & Bulk Makhana Supplier | Nirvana Nuts",
+    description: "Buy high-quality industrial food ingredients, wholesale roasted fox nuts, and bulk dairy proteins.",
+  }
 };
 
 export default function FoodIngredientLayout({ children }) {

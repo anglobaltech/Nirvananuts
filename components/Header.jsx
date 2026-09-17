@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ShoppingCart, UserRound, ChevronDown, Menu, X, Heart } from "lucide-react";
+import { ShoppingCart, UserRound, ChevronDown, ChevronRight, Menu, X, Heart } from "lucide-react";
 import { subscribeWishlist } from "@/customerService/wishlistService";
 import { doc, onSnapshot } from "firebase/firestore";
 import { auth, db } from "@/lib/firebase";
@@ -12,6 +12,78 @@ const Header = () => {
   const [open, setOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileProduct, setMobileProduct] = useState(false);
+  const [openFood, setOpenFood] = useState(false);
+  const [mobileFoodOpen, setMobileFoodOpen] = useState(false);
+
+  const [openWhey, setOpenWhey] = useState(false);
+  const [openLactose, setOpenLactose] = useState(false);
+  
+  const [mobileWheyOpen, setMobileWheyOpen] = useState(false);
+  const [mobileLactoseOpen, setMobileLactoseOpen] = useState(false);
+
+  const foodIngredientsList = [
+    { 
+      name: "Whey Proteins", 
+      hasSub: true,
+      isOpen: openWhey,
+      setOpen: setOpenWhey,
+      subItems: [
+        { name: "Whey Protein Concentrate 80 Instant (ENTC)", path: "/food-ingredients/whey-protein/whey-protein-concentrate-80-instant-entc" },
+        { name: "Whey Protein Concentrate 80 Instant (Valley Queen)", path: "/food-ingredients/whey-protein/whey-protein-concentrate-80-instant-valley-queen" },
+        { name: "Sunpro Instant Protein Concentrate Instant WPC 80", path: "/food-ingredients/whey-protein/sunpro-instant-protein-concentrate-instant-wpc-80" }
+      ] 
+    },
+    { 
+      name: "Lactose", 
+      hasSub: true,
+      isOpen: openLactose,
+      setOpen: setOpenLactose,
+      subItems: [
+        { name: "Lactose (K-Lac)", path: "/food-ingredients/lactose/lactose(k-lac)" },
+        { name: "Mullins Whey Lactose 200 Mesh", path: "/food-ingredients/lactose/mullins-whey-lactose-200-mesh" }
+      ] 
+    },
+    { name: "Micellar Casein 85", hasSub: false, path: "/food-ingredients/micellar-casein-85" },
+    { name: "L-Carnitine Base", hasSub: false, path: "/food-ingredients/l-carnitine-base" },
+    { name: "L-Glutamine", hasSub: false, path: "/food-ingredients/l-glutamine" },
+    { name: "Potassium Sorbate", hasSub: false, path: "/food-ingredients/potassium-sorbate" },
+    { name: "Vital Wheat Gluten", hasSub: false, path: "/food-ingredients/vital-wheat-gluten" },
+    { name: "Pea Protein (80%)", hasSub: false, path: "/food-ingredients/pea-protein-80" },
+    { name: "Isolated Soy Protein", hasSub: false, path: "/food-ingredients/isolated-soy-protein" },
+    { name: "Creatine Monohydrate", hasSub: false, path: "/food-ingredients/creatine-monohydrate" }
+  ];
+
+  const foodIngredientsMobileList = [
+    { 
+      name: "Whey Proteins", 
+      hasSub: true,
+      isOpen: mobileWheyOpen,
+      setOpen: setMobileWheyOpen,
+      subItems: [
+        { name: "Whey Protein Concentrate 80 Instant (ENTC)", path: "/food-ingredients/whey-protein/whey-protein-concentrate-80-instant-entc" },
+        { name: "Whey Protein Concentrate 80 Instant (Valley Queen)", path: "/food-ingredients/whey-protein/whey-protein-concentrate-80-instant-valley-queen" },
+        { name: "Sunpro Instant Protein Concentrate Instant WPC 80", path: "/food-ingredients/whey-protein/sunpro-instant-protein-concentrate-instant-wpc-80" }
+      ] 
+    },
+    { 
+      name: "Lactose", 
+      hasSub: true,
+      isOpen: mobileLactoseOpen,
+      setOpen: setMobileLactoseOpen,
+      subItems: [
+        { name: "Lactose (K-Lac)", path: "/food-ingredients/lactose/lactose(k-lac)" },
+        { name: "Mullins Whey Lactose 200 Mesh", path: "/food-ingredients/lactose/mullins-whey-lactose-200-mesh" }
+      ] 
+    },
+    { name: "Micellar Casein 85", hasSub: false, path: "/food-ingredients/micellar-casein-85" },
+    { name: "L-Carnitine Base", hasSub: false, path: "/food-ingredients/l-carnitine-base" },
+    { name: "L-Glutamine", hasSub: false, path: "/food-ingredients/l-glutamine" },
+    { name: "Potassium Sorbate", hasSub: false, path: "/food-ingredients/potassium-sorbate" },
+    { name: "Vital Wheat Gluten", hasSub: false, path: "/food-ingredients/vital-wheat-gluten" },
+    { name: "Pea Protein (80%)", hasSub: false, path: "/food-ingredients/pea-protein-80" },
+    { name: "Isolated Soy Protein", hasSub: false, path: "/food-ingredients/isolated-soy-protein" },
+    { name: "Creatine Monohydrate", hasSub: false, path: "/food-ingredients/creatine-monohydrate" }
+  ];
 
   const [wishlistCount, setWishlistCount] = useState(0);
   const [cartCount, setCartCount] = useState(0);
@@ -156,16 +228,73 @@ const Header = () => {
                   <Link href="/fusion-makhana" className="text-black text-base font-medium hover:text-amber-600 p-1 rounded-md transition-colors">
                     Fusion Spicy Makhana
                   </Link>
-                  <Link href="/whey-protein" className="text-black text-base font-medium hover:text-amber-600 p-1 rounded-md transition-colors">
-                    Whey Protein
-                  </Link>
                 </div>
               </div>
             </div>
 
-            <Link href="/food-ingredients" className="px-3 py-2 text-lg font-medium text-black hover:scale-105 hover:text-amber-600 rounded-2xl transition-all duration-200">
-              Food Ingredient
-            </Link>
+            <div
+              className="relative"
+              onMouseEnter={() => setOpenFood(true)}
+              onMouseLeave={() => setOpenFood(false)}
+            >
+              <Link
+                href="/food-ingredients"
+                aria-haspopup="true"
+                aria-expanded={openFood}
+                className="px-3 py-2 text-lg font-medium text-black hover:scale-105 hover:text-amber-600 rounded-2xl transition-all duration-200 flex items-center gap-1 cursor-pointer"
+              >
+                Food Ingredient
+                <ChevronDown size={16} className={`transition-transform duration-200 ${openFood ? "rotate-180 text-amber-600" : ""}`} />
+              </Link>
+
+              <div className="absolute left-0 top-full h-4 w-full"></div>
+
+              <div
+                className={`absolute left-0 top-full bg-white rounded-xl shadow-xl p-5 border border-neutral-100/80 min-w-[260px]
+                ${openFood ? "opacity-100 visible translate-y-0" : "opacity-0 invisible -translate-y-2"}
+                transition-all duration-200 z-50`}
+              >
+                <div className="flex flex-col gap-3">
+                  {foodIngredientsList.map((item, idx) => (
+                    item.hasSub ? (
+                      <div 
+                        key={idx} 
+                        className="relative"
+                        onMouseEnter={() => item.setOpen(true)}
+                        onMouseLeave={() => item.setOpen(false)}
+                      >
+                        <button className="w-full text-left text-black text-base font-medium hover:text-amber-600 p-1 rounded-md transition-colors flex items-center justify-between cursor-pointer">
+                          {item.name}
+                          <ChevronRight size={16} className={`transition-transform duration-200 ${item.isOpen ? "text-amber-600" : ""}`} />
+                        </button>
+                        
+                        <div 
+                          className={`absolute left-full lg:-left-[105%] xl:left-full top-0 ml-1 lg:ml-0 lg:mr-1 xl:ml-1 xl:mr-0 bg-white rounded-xl shadow-xl p-5 border border-neutral-100/80 min-w-[280px]
+                          ${item.isOpen ? "opacity-100 visible translate-x-0" : "opacity-0 invisible -translate-x-2"}
+                          transition-all duration-200 z-50`}
+                        >
+                          <div className="flex flex-col gap-3">
+                            {item.subItems.map((sub, subIdx) => (
+                              <Link key={subIdx} href={sub.path || "/food-ingredients"} className="text-black text-base font-medium hover:text-amber-600 p-1 rounded-md transition-colors">
+                                {sub.name || sub}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <Link
+                        key={idx}
+                        href={item.path || "/food-ingredients"}
+                        className="text-black text-base font-medium hover:text-amber-600 p-1 rounded-md transition-colors"
+                      >
+                        {item.name}
+                      </Link>
+                    )
+                  ))}
+                </div>
+              </div>
+            </div>
 
             <Link href="/contact" className="px-3 py-2 text-lg font-medium text-black hover:scale-105 hover:text-amber-600 rounded-2xl transition-all duration-200">
               Contact us
@@ -290,9 +419,6 @@ const Header = () => {
                   <Link href="/fusion-makhana" onClick={() => setMobileOpen(false)} className="hover:text-amber-700 py-0.5">
                     Fusion Spicy Makhana
                   </Link>
-                  <Link href="/whey-protein" onClick={() => setMobileOpen(false)} className="hover:text-amber-700 py-0.5">
-                    Whey Protein
-                  </Link>
                 </div>
               )}
 
@@ -303,9 +429,65 @@ const Header = () => {
                 )}
               </Link>
 
-              <Link href="/food-ingredients" onClick={() => setMobileOpen(false)} className="hover:text-amber-700 transition-colors">
-                Food Ingredient
-              </Link>
+              <div className="flex justify-between items-center w-full">
+                <Link
+                  href="/food-ingredients"
+                  onClick={() => setMobileOpen(false)}
+                  className="text-left font-semibold hover:text-amber-700 transition-colors cursor-pointer"
+                >
+                  Food Ingredient
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setMobileFoodOpen(!mobileFoodOpen)}
+                  aria-expanded={mobileFoodOpen}
+                  className="px-2 py-1 cursor-pointer hover:text-amber-700"
+                >
+                  <ChevronDown size={16} className={`transition-transform duration-200 ${mobileFoodOpen ? "rotate-180 text-amber-700" : ""}`} />
+                </button>
+              </div>
+
+              {mobileFoodOpen && (
+                <div className="pl-3 py-1 flex flex-col gap-2.5 border-l-2 border-amber-300 text-sm font-medium text-neutral-700 bg-amber-100/40 rounded-r-lg">
+                  {foodIngredientsMobileList.map((item, idx) => (
+                    item.hasSub ? (
+                      <div key={idx} className="flex flex-col w-full">
+                        <button 
+                          onClick={() => item.setOpen(!item.isOpen)} 
+                          className="flex items-center justify-between hover:text-amber-700 py-0.5 pr-2 w-full text-left cursor-pointer"
+                        >
+                          {item.name}
+                          <ChevronDown size={14} className={`transition-transform duration-200 ${item.isOpen ? "rotate-180 text-amber-700" : ""}`} />
+                        </button>
+                        
+                        {item.isOpen && (
+                          <div className="pl-3 py-1 mt-1 flex flex-col gap-2 border-l-2 border-amber-400 text-sm font-medium text-neutral-600 bg-amber-200/20 rounded-r-lg">
+                            {item.subItems.map((sub, subIdx) => (
+                              <Link 
+                                key={subIdx} 
+                                href={sub.path || "/food-ingredients"} 
+                                onClick={() => setMobileOpen(false)}
+                                className="hover:text-amber-700 py-0.5"
+                              >
+                                {sub.name || sub}
+                              </Link>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <Link
+                        key={idx}
+                        href={item.path || "/food-ingredients"}
+                        onClick={() => setMobileOpen(false)}
+                        className="hover:text-amber-700 py-0.5"
+                      >
+                        {item.name}
+                      </Link>
+                    )
+                  ))}
+                </div>
+              )}
 
               <Link href="/contact" onClick={() => setMobileOpen(false)} className="hover:text-amber-700 transition-colors">
                 Contact

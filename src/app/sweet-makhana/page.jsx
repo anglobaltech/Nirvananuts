@@ -61,7 +61,7 @@ export default function SweetMakhanaPage() {
 
   // Filter and sort tiers to find current active tier discount
   const sortedTiers = product?.tieredDiscounts ? [...product.tieredDiscounts].sort((a, b) => a.qty - b.qty) : [];
-  
+
   const matchedTier = product?.tieredDiscounts
     ?.filter((t) => quantity >= t.qty)
     ?.sort((a, b) => b.qty - a.qty)[0];
@@ -92,12 +92,12 @@ export default function SweetMakhanaPage() {
           if (docSnap.exists()) {
             const items = docSnap.data().items || [];
             setIsWishlisted(
-  items.some(
-    (item) =>
-      item.id === product.docId ||
-      item.docId === product.docId
-  )
-);
+              items.some(
+                (item) =>
+                  item.id === product.docId ||
+                  item.docId === product.docId
+              )
+            );
           } else {
             setIsWishlisted(false);
           }
@@ -124,35 +124,35 @@ export default function SweetMakhanaPage() {
 
       if (isWishlisted) {
         const updatedItems = currentItems.filter(
-  (item) =>
-    item.id !== product.docId &&
-    item.docId !== product.docId
-);
+          (item) =>
+            item.id !== product.docId &&
+            item.docId !== product.docId
+        );
         await setDoc(wishlistRef, { items: updatedItems }, { merge: true });
         toast.info("Removed from wishlist");
       } else {
         const newItem = {
-  id: product.docId,
-  title: product.name,
-  description: product.description || "",
-  image: active || product.images?.[0] || "/placeholder.png",
+          id: product.docId,
+          title: product.name,
+          description: product.description || "",
+          image: active || product.images?.[0] || "/placeholder.png",
 
-  variants: product.variants || [],
+          variants: product.variants || [],
 
-  tieredDiscounts:
-    product.tieredDiscounts ||
-    product.buyMoreSaveMore ||
-    [],
+          tieredDiscounts:
+            product.tieredDiscounts ||
+            product.buyMoreSaveMore ||
+            [],
 
-  stock: product.inStock ?? true,
-  rating: product.rating ?? 5,
+          stock: product.inStock ?? true,
+          rating: product.rating ?? 5,
 
-  // extra fields safe to keep
-  docId: product.docId,
-  name: product.name,
-  mainImage: active || product.images?.[0] || "/placeholder.png",
-  price: Number(basePrice),
-};
+          // extra fields safe to keep
+          docId: product.docId,
+          name: product.name,
+          mainImage: active || product.images?.[0] || "/placeholder.png",
+          price: Number(basePrice),
+        };
         await setDoc(wishlistRef, { items: [...currentItems, newItem] }, { merge: true });
         toast.success("Added to wishlist!");
       }
@@ -166,81 +166,81 @@ export default function SweetMakhanaPage() {
     if (!product?.inStock) return;
 
     try {
-        const user = auth.currentUser;
+      const user = auth.currentUser;
 
-        // 1. AUTHENTICATION GUARD: If customer is not logged in, redirect immediately
-        if (!user) {
-            toast.error("Please login first");
-            window.location.href = "/login";
-            return;
+      // 1. AUTHENTICATION GUARD: If customer is not logged in, redirect immediately
+      if (!user) {
+        toast.error("Please login first");
+        window.location.href = "/login";
+        return;
+      }
+
+      const item = {
+        docId: product.docId,
+        name: product.name,
+        mainImage: active || product.images?.[0] || "/placeholder.png",
+        selectedWeight: selectedVariant?.label || "Default",
+        price: Number(basePrice),
+        qty: Number(quantity),
+        tieredDiscounts: product?.tieredDiscounts || [],
+      };
+
+      // ==========================================
+      // WORKFLOW A: ADD TO CART LAYERS (NO REDIRECT)
+      // ==========================================
+      if (type === "cart") {
+        const cartRef = doc(db, "carts", user.uid);
+        const cartSnap = await getDoc(cartRef);
+
+        let existingItems = [];
+        if (cartSnap.exists()) {
+          existingItems = cartSnap.data().items || [];
         }
 
-        const item = {
-            docId: product.docId,
-            name: product.name,
-            mainImage: active || product.images?.[0] || "/placeholder.png",
-            selectedWeight: selectedVariant?.label || "Default",
-            price: Number(basePrice),
-            qty: Number(quantity),
-            tieredDiscounts: product?.tieredDiscounts || [],
+        // FIXED DUPLICATE BUG: Search for an item matching both ID and weight configuration
+        const existingItemIndex = existingItems.findIndex(
+          (cartItem) => cartItem.docId === item.docId && cartItem.selectedWeight === item.selectedWeight
+        );
+
+        let updatedItems;
+        if (existingItemIndex > -1) {
+          // If matched, increment the existing quantity integer value
+          updatedItems = [...existingItems];
+          updatedItems[existingItemIndex].qty += item.qty;
+        } else {
+          // If unique, append cleanly to the layout array
+          updatedItems = [...existingItems, item];
+        }
+
+        // Push exclusively to Firestore Carts collection
+        await setDoc(cartRef, { items: updatedItems }, { merge: true });
+
+        // Notify user of success WITHOUT executing a route redirect
+        toast.success("Added to cart successfully!");
+        return;
+      }
+
+      // ==========================================
+      // WORKFLOW B: BUY NOW EXPRESS (PRODUCTION FIX)
+      // ==========================================
+      if (type === "buyNow") {
+        const checkoutPayload = {
+          items: [item],
+          checkoutSource: "buyNow"
         };
 
-        // ==========================================
-        // WORKFLOW A: ADD TO CART LAYERS (NO REDIRECT)
-        // ==========================================
-        if (type === "cart") {
-            const cartRef = doc(db, "carts", user.uid);
-            const cartSnap = await getDoc(cartRef);
+        // Save object directly into localized Session Memory (Bypasses backend cart array)
+        sessionStorage.setItem("directCheckoutItem", JSON.stringify(checkoutPayload));
 
-            let existingItems = [];
-            if (cartSnap.exists()) {
-                existingItems = cartSnap.data().items || [];
-            }
+        toast.success("Redirecting to checkout...");
 
-            // FIXED DUPLICATE BUG: Search for an item matching both ID and weight configuration
-            const existingItemIndex = existingItems.findIndex(
-                (cartItem) => cartItem.docId === item.docId && cartItem.selectedWeight === item.selectedWeight
-            );
-
-            let updatedItems;
-            if (existingItemIndex > -1) {
-                // If matched, increment the existing quantity integer value
-                updatedItems = [...existingItems];
-                updatedItems[existingItemIndex].qty += item.qty;
-            } else {
-                // If unique, append cleanly to the layout array
-                updatedItems = [...existingItems, item];
-            }
-
-            // Push exclusively to Firestore Carts collection
-            await setDoc(cartRef, { items: updatedItems }, { merge: true });
-
-            // Notify user of success WITHOUT executing a route redirect
-            toast.success("Added to cart successfully!");
-            return;
-        }
-
-        // ==========================================
-        // WORKFLOW B: BUY NOW EXPRESS (PRODUCTION FIX)
-        // ==========================================
-        if (type === "buyNow") {
-            const checkoutPayload = {
-                items: [item],
-                checkoutSource: "buyNow"
-            };
-
-            // Save object directly into localized Session Memory (Bypasses backend cart array)
-            sessionStorage.setItem("directCheckoutItem", JSON.stringify(checkoutPayload));
-
-            toast.success("Redirecting to checkout...");
-            
-            // PRODUCTION CLIENT COMPILATION FIX: Force absolute browser redirect handshake
-            window.location.href = "/customer/checkout";
-        }
+        // PRODUCTION CLIENT COMPILATION FIX: Force absolute browser redirect handshake
+        window.location.href = "/customer/cart";
+      }
 
     } catch (error) {
-        console.log("Action Execution Failure:", error);
-        toast.error("Something went wrong");
+      console.log("Action Execution Failure:", error);
+      toast.error("Something went wrong");
     }
   };
 
@@ -264,13 +264,14 @@ export default function SweetMakhanaPage() {
 
         if (sweetProduct) {
           // MULTIPLE IMAGE SUPPORT
-          if (sweetProduct?.images?.length > 0) {
-            setImages(sweetProduct.images);
-            setActive(sweetProduct.images[0]);
-          } else if (sweetProduct?.mainImage) {
-            setImages([sweetProduct.mainImage]);
-            setActive(sweetProduct.mainImage);
-          }
+          const staticImages = [
+            "/makhana-product-image/Sweet Makhana 1st image.webp",
+            "/makhana-product-image/Sweet Makhana 2nd image.webp",
+            "/makhana-product-image/Sweet makhana 3rd image.png",
+            "/makhana-product-image/Sweet Makhana 4th image.webp"
+          ];
+          setImages(staticImages);
+          setActive(staticImages[0]);
           setProduct(sweetProduct);
           if (sweetProduct?.variants?.length > 0) {
             setSelectedVariant(sweetProduct.variants[0]);
@@ -286,38 +287,38 @@ export default function SweetMakhanaPage() {
 
   return (
     <div className="bg-amber-50">
-       <ToastContainer
-          position="top-right"
-          autoClose={2000}
-          hideProgressBar={false}
-          closeOnClick
-          pauseOnHover
-          draggable
-          theme="light"
-        />
+      <ToastContainer
+        position="top-right"
+        autoClose={2000}
+        hideProgressBar={false}
+        closeOnClick
+        pauseOnHover
+        draggable
+        theme="light"
+      />
       {/* HEADER TITLE SECTION */}
-<section className="relative overflow-hidden md:mt-25 md:py-15 xs:mt-20 xs:py-15 bg-gradient-to-b from-amber-50 to-orange-100/60 border-b border-orange-200/40 py-16 md:py-5">
-            {/* Subtle background decorative blobs for a premium feel */}
-            <div className="absolute top-0 right-0 -z-10 h-72 w-72 rounded-full bg-amber-200/30 blur-3xl" />
-            <div className="absolute bottom-0 left-0 -z-10 h-56 w-56 rounded-full bg-orange-200/20 blur-3xl" />
+      <section className="relative overflow-hidden md:mt-25 md:py-15 xs:mt-20 xs:py-15 bg-gradient-to-b from-amber-50 to-orange-100/60 border-b border-orange-200/40 py-16 md:py-5">
+        {/* Subtle background decorative blobs for a premium feel */}
+        <div className="absolute top-0 right-0 -z-10 h-72 w-72 rounded-full bg-amber-200/30 blur-3xl" />
+        <div className="absolute bottom-0 left-0 -z-10 h-56 w-56 rounded-full bg-orange-200/20 blur-3xl" />
 
-            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                {/* Small Tag/Badge */}
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-500/10 text-amber-800 mb-2 uppercase tracking-wider border border-amber-500/20">
-                    ✨ Healthy Sweetened
-                </span>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          {/* Small Tag/Badge */}
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-500/10 text-amber-800 mb-2 uppercase tracking-wider border border-amber-500/20">
+            ✨ Healthy Sweetened
+          </span>
 
-                {/* Main Heading */}
-                <h1 className="xs:text-xl text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-gray-900 leading-tight tracking-tight">
-                    Sweet Premium Makhana
-                </h1>
+          {/* Main Heading */}
+          <h1 className="xs:text-xl text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-gray-900 leading-tight tracking-tight">
+            Sweet Premium Makhana
+          </h1>
 
-                {/* Subheading / Description */}
-                <p className="mt-2 xs:text-sm text-lg md:text-xl text-gray-600 max-w-2xl mx-auto font-light leading-relaxed">
-                    A perfectly balanced hint of sweetness meets the ultimate crunch. Satisfy your sweet cravings with a wholesome, nutrient-rich treat.
-                </p>
-            </div>
-        </section>
+          {/* Subheading / Description */}
+          <p className="mt-2 xs:text-sm text-lg md:text-xl text-gray-600 max-w-2xl mx-auto font-light leading-relaxed">
+            A perfectly balanced hint of sweetness meets the ultimate crunch. Satisfy your sweet cravings with a wholesome, nutrient-rich treat.
+          </p>
+        </div>
+      </section>
 
       {/* HERO SECTION */}
       <section className="w-full bg-[#fcfcfd] py-16 lg:py-24 antialiased text-slate-900">
@@ -325,60 +326,53 @@ export default function SweetMakhanaPage() {
           <div className="grid xl:grid-cols-12 gap-12 lg:gap-20 items-start">
 
             {/* LEFT SIDE: IMAGES CONTAINER */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-7 space-y-8">
               {/* MAIN IMAGE CONTAINER */}
-              <div className="relative aspect-[4/3] w-full bg-slate-100 rounded-[32px] overflow-hidden flex items-center justify-center border border-slate-200/40 shadow-sm group/canvas">
-                <div className="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 bg-amber-200/30 blur-3xl rounded-full" />
-                <div className="absolute bottom-0 left-0 -ml-24 -mb-24 w-80 h-80 bg-orange-100/40 blur-3xl rounded-full" />
+              <div className="relative aspect-[4/3] w-full flex items-center justify-center">
 
                 {/* WISHLIST FLOATING BUTTON ENTRY */}
                 <button
                   onClick={toggleWishlist}
-                  className="absolute top-6 right-6 z-20 p-3.5 rounded-full bg-white/90 backdrop-blur-sm border border-slate-200/50 shadow-md hover:shadow-lg transition-all duration-300 active:scale-95 cursor-pointer group"
+                  className="absolute top-5 right-5 z-20 w-12 h-12 rounded-full bg-white shadow-lg border border-gray-200 flex items-center justify-center hover:bg-red-50 hover:border-red-200 transition-all duration-300 cursor-pointer"
                 >
                   <Heart
-                    size={20}
-                    className={`transition-colors duration-300 ${
-                      isWishlisted 
-                        ? "fill-red-500 text-red-500" 
-                        : "text-slate-600 group-hover:text-red-500"
-                    }`}
+                    size={22}
+                    className={`transition-colors duration-300 ${isWishlisted
+                        ? "fill-red-500 text-red-500"
+                        : "text-gray-400 group-hover:text-red-500"
+                      }`}
                   />
                 </button>
 
-                <div className="relative w-[75%] h-[75%] flex items-center justify-center">
-                  <Image
-                    src={active || "/product-03.avif"}
-                    alt={product?.name || "Sweet Makhana"}
-                    fill
-                    priority
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-contain transition-all duration-700"
-                  />
-                </div>
+                <Image
+                  src={active || "/makhana-product-image/Sweet Makhana 1st image.webp"}
+                  alt={product?.name || "Sweet Makhana"}
+                  width={700}
+                  height={700}
+                  unoptimized
+                  className="relative w-full h-full object-contain transition-all duration-700"
+                />
               </div>
 
               {/* THUMBNAILS */}
-              <div className="grid grid-cols-4 gap-4">
+              <div className="grid grid-cols-4 gap-8">
                 {images.slice(0, 4).map((img, i) => (
                   <button
                     key={i}
                     onClick={() => setActive(img)}
-                    className={`relative aspect-square rounded-2xl bg-white border transition-all duration-300 cursor-pointer overflow-hidden p-3 flex items-center justify-center ${
-                      active === img
+                    className={`relative aspect-square rounded-2xl bg-white border transition-all duration-300 cursor-pointer ${active === img
                         ? "border-amber-500 ring-4 ring-amber-500/10"
                         : "border-slate-200 hover:border-slate-400"
-                    }`}
+                      }`}
                   >
-                    <div className="relative w-full h-full">
-                      <Image
-                        src={img}
-                        alt={`Product thumbnail ${i + 1}`}
-                        fill
-                        sizes="100px"
-                        className="object-contain"
-                      />
-                    </div>
+                    <Image
+                      src={img}
+                      alt={`Product thumbnail ${i + 1}`}
+                      width={200}
+                      height={200}
+                      unoptimized
+                      className="w-full h-full object-contain p-5"
+                    />
                   </button>
                 ))}
               </div>
@@ -462,11 +456,10 @@ export default function SweetMakhanaPage() {
                               setSelectedVariant(variant);
                               setQuantity(1);
                             }}
-                            className={`p-3.5 rounded-2xl border text-xs font-bold transition-all duration-300 cursor-pointer ${
-                              isSelected
+                            className={`p-3.5 rounded-2xl border text-xs font-bold transition-all duration-300 cursor-pointer ${isSelected
                                 ? "border-slate-950 bg-slate-950 text-white"
                                 : "border-slate-200 bg-white text-slate-700"
-                            }`}
+                              }`}
                           >
                             {variant.label}
                           </button>
@@ -562,17 +555,43 @@ export default function SweetMakhanaPage() {
                 </div>
               </div>
 
-              <hr className="border-slate-200/60" />
+              {/* ENHANCED CONTENT SECTION */}
+              <div className="bg-slate-50/80 rounded-2xl p-6 border border-slate-100 shadow-sm mt-8">
+                <h3 className="text-sm font-bold text-slate-900 mb-5">Why you'll love it:</h3>
+                <ul className="space-y-4">
+                  <li className="flex gap-4">
+                    <div className="mt-0.5 w-7 h-7 rounded-full bg-emerald-100 flex items-center justify-center shrink-0 shadow-inner">
+                      <Leaf size={14} className="text-emerald-700" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-extrabold text-slate-800">Natural Sweeteners</p>
+                      <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">No harmful chemical sugars or toxic syrups. Crafted cleanly for genuine guilt-free tracking.</p>
+                    </div>
+                  </li>
+                  <li className="flex gap-4">
+                    <div className="mt-0.5 w-7 h-7 rounded-full bg-amber-100 flex items-center justify-center shrink-0 shadow-inner">
+                      <HeartPulse size={14} className="text-amber-700" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-extrabold text-slate-800">Guilt-Free Dessert Fix</p>
+                      <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">Low guilt, fiber rich, full of micronutrients—ideal for sudden snack and late-night cravings.</p>
+                    </div>
+                  </li>
+                  <li className="flex gap-4">
+                    <div className="mt-0.5 w-7 h-7 rounded-full bg-blue-100 flex items-center justify-center shrink-0 shadow-inner">
+                      <ShieldCheck size={14} className="text-blue-700" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-extrabold text-slate-800">Hygienic Coating Process</p>
+                      <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">Evenly distributed flavor profile meticulously processed to retain optimal crunch.</p>
+                    </div>
+                  </li>
+                </ul>
 
-              {/* SITE FEATURES MARKS */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-semibold text-slate-700">
-                <div className="flex items-center gap-2.5">
-                  <ShieldCheck size={16} className="text-amber-600" />
-                  <span>Premium Quality Certified</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <HelpCircle size={16} className="text-amber-600" />
-                  <span>24/7 Support Dedicated</span>
+                <div className="mt-6 pt-5 border-t border-slate-200/80 flex flex-wrap gap-2">
+                  <span className="px-3 py-1.5 bg-white border border-slate-200 shadow-xs rounded-lg text-[10px] font-bold text-slate-600 tracking-wide uppercase">🌾 Gluten Free</span>
+                  <span className="px-3 py-1.5 bg-white border border-slate-200 shadow-xs rounded-lg text-[10px] font-bold text-slate-600 tracking-wide uppercase">🌱 Vegan Friendly</span>
+                  <span className="px-3 py-1.5 bg-white border border-slate-200 shadow-xs rounded-lg text-[10px] font-bold text-slate-600 tracking-wide uppercase">🔥 Roasted, Not Fried</span>
                 </div>
               </div>
             </div>
@@ -628,11 +647,11 @@ export default function SweetMakhanaPage() {
             <div className="relative bg-white/60 backdrop-blur-xl rounded-3xl p-4 shadow-xl flex items-center justify-center overflow-hidden">
               <div className="relative w-full h-[500px]">
                 <Image
-                  src="/product-03.avif"
+                  src="/makhana-product-image/Sweet Makhana 1st image.png"
                   alt="Premium Sweet Makhana Specifications Showcase"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="rounded-2xl object-cover group-hover:scale-105 transition duration-500"
+                  width={600}
+                  height={500}
+                  className="rounded-2xl object-contain p-6 group-hover:scale-105 transition duration-500 w-full h-full"
                 />
               </div>
               <div className="absolute top-5 left-5 bg-white/80 backdrop-blur-md px-4 py-1 text-sm font-semibold rounded-full shadow text-amber-700">
@@ -691,12 +710,12 @@ export default function SweetMakhanaPage() {
             Explore More Products
           </h2>
 
-          <div className="grid lg:grid-cols-2 xl:grid-cols-4 gap-12">
+          <div className="grid lg:grid-cols-2 xl:grid-cols-4 gap-6">
             {[
-              { name: "Plain Makhana", desc: "Premium quality roasted fox nuts for daily healthy snacking.", img: "/plain-makhana-nirvana-nuts.avif", link: "/plain-makhana" },
-              { name: "Modern Makhana", desc: "Light, crunchy and perfectly roasted for daily healthy snacking.", img: "/product-02.avif", link: "/modern-makhana" },
-              { name: "Fusion Makhana", desc: "Modern flavors designed for a premium experience.", img: "/product-04.avif", link: "/fusion-makhana" },
-              { name: "Whey Protein", desc: "Clean, high-quality protein for strength and recovery.", img: "/whey-protein-07.avif", link: "/whey-protein" },
+              { name: "Plain Classic Makhana", desc: "Premium quality roasted fox nuts for daily healthy snacking.", img: "/makhana-product-image/plain classic makhana 1st image.webp", link: "/plain-makhana" },
+              { name: "Sweet Makhana", desc: "A subtle sweetness crafted for guilt-free indulgence.", img: "/makhana-product-image/Sweet Makhana 1st image.webp", link: "/sweet-makhana" },
+              { name: "Fusion Makhana", desc: "Modern flavors designed for a premium experience.", img: "/makhana-product-image/Fusion Spicy makhana 1st image.webp", link: "/fusion-makhana" },
+              { name: "Modern Savory Makhana", desc: "Light, crunchy and perfectly roasted for daily healthy snacking.", img: "/makhana-product-image/Modern Spicy Makhana 1st image.png", link: "/modern-makhana" },
             ].map((item, index) => (
               <article key={index} data-aos="fade-up" data-aos-delay={index * 100} className="group">
                 <div className="rounded-3xl bg-white/80 backdrop-blur-xl shadow-sm hover:shadow-xl transition-all duration-500 p-4">
@@ -704,9 +723,9 @@ export default function SweetMakhanaPage() {
                     <Image
                       src={item.img}
                       alt={item.name}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 25vw"
-                      className="object-fill transition duration-700 ease-out group-hover:scale-[1.05]"
+                      width={400}
+                      height={400}
+                      className="object-contain p-6 w-full h-full transition duration-700 ease-out group-hover:scale-[1.05]"
                     />
                   </div>
 
@@ -756,7 +775,7 @@ export default function SweetMakhanaPage() {
       {/* REVIEWS TESTIMONIALS SECTION */}
       <section className="relative py-28 bg-gradient-to-b from-amber-50 via-orange-50 to-yellow-50 overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[250px] bg-amber-300/40 blur-[120px] rounded-full"></div>
-        
+
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
             <p data-aos="fade-up" className="text-sm font-semibold tracking-widest text-amber-600 uppercase mb-3">Customer Reviews</p>

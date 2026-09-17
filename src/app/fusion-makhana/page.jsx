@@ -69,7 +69,7 @@ export default function FusionSpicyMakhanaPage() {
   const productDiscount = product?.discount || 0;
 
   const sortedTiers = product?.tieredDiscounts ? [...product.tieredDiscounts].sort((a, b) => a.qty - b.qty) : [];
-  
+
   const matchedTier = product?.tieredDiscounts
     ?.filter((t) => quantity >= t.qty)
     ?.sort((a, b) => b.qty - a.qty)[0];
@@ -88,41 +88,41 @@ export default function FusionSpicyMakhanaPage() {
     setOpenIndex(openIndex === index ? null : index);
   };
 
-const toggleWishlist = async () => {
-  const user = auth.currentUser;
+  const toggleWishlist = async () => {
+    const user = auth.currentUser;
 
-  if (!user) {
-    toast.error("Please login first");
-    window.location.href = "/login";
-    return;
-  }
-
-  try {
-    const wishlistProduct = {
-      id: product.docId,
-      title: product.name,
-      description: product.description || "",
-      image: product.images?.[0] || product.mainImage,
-      variants: product.variants || [],
-      tieredDiscounts: product.tieredDiscounts || [],
-      stock: product.inStock,
-      rating: 5,
-    };
-
-    if (isInWishlist) {
-      await removeFromWishlist(product.docId);
-      setIsInWishlist(false);
-      toast.info("Removed from wishlist");
-    } else {
-      await addToWishlist(wishlistProduct);
-      setIsInWishlist(true);
-      toast.success("Added to wishlist ");
+    if (!user) {
+      toast.error("Please login first");
+      window.location.href = "/login";
+      return;
     }
-  } catch (error) {
-    console.error(error);
-    toast.error("Wishlist update failed");
-  }
-};
+
+    try {
+      const wishlistProduct = {
+        id: product.docId,
+        title: product.name,
+        description: product.description || "",
+        image: product.images?.[0] || product.mainImage,
+        variants: product.variants || [],
+        tieredDiscounts: product.tieredDiscounts || [],
+        stock: product.inStock,
+        rating: 5,
+      };
+
+      if (isInWishlist) {
+        await removeFromWishlist(product.docId);
+        setIsInWishlist(false);
+        toast.info("Removed from wishlist");
+      } else {
+        await addToWishlist(wishlistProduct);
+        setIsInWishlist(true);
+        toast.success("Added to wishlist ");
+      }
+    } catch (error) {
+      console.error(error);
+      toast.error("Wishlist update failed");
+    }
+  };
 
   const handleAction = async (type) => {
     if (!product?.inStock) return;
@@ -180,7 +180,7 @@ const toggleWishlist = async () => {
 
         sessionStorage.setItem("directCheckoutItem", JSON.stringify(checkoutPayload));
         toast.success("Redirecting to checkout...");
-        window.location.href = "/customer/checkout";
+        window.location.href = "/customer/cart";
       }
 
     } catch (error) {
@@ -207,13 +207,14 @@ const toggleWishlist = async () => {
         );
 
         if (fusionProduct) {
-          if (fusionProduct?.images?.length > 0) {
-            setImages(fusionProduct.images);
-            setActive(fusionProduct.images[0] || fusionProduct.mainImage || "/product-04.avif");
-          } else if (fusionProduct?.mainImage) {
-            setImages([fusionProduct.mainImage]);
-            setActive(fusionProduct.mainImage);
-          }
+          const staticImages = [
+            "/makhana-product-image/Fusion Spicy makhana 1st image.webp",
+            "/makhana-product-image/Fusion Spicy Makhana 2nd image.webp",
+            "/makhana-product-image/Fusion Spicy Makhana 3rd image.png",
+            "/makhana-product-image/Fusion Spicy Makhana 4th image.webp"
+          ];
+          setImages(staticImages);
+          setActive(staticImages[0]);
           setProduct(fusionProduct);
           if (fusionProduct?.variants?.length > 0) {
             setSelectedVariant(fusionProduct.variants[0]);
@@ -240,38 +241,38 @@ const toggleWishlist = async () => {
 
   return (
     <div className="bg-amber-50">
-       <ToastContainer
-          position="top-right"
-          autoClose={2000}
-          hideProgressBar={false}
-          closeOnClick
-          pauseOnHover
-          draggable
-          theme="light"
-        />
+      <ToastContainer
+        position="top-right"
+        autoClose={2000}
+        hideProgressBar={false}
+        closeOnClick
+        pauseOnHover
+        draggable
+        theme="light"
+      />
       {/* HEADER TITLE ANCHOR */}
-<section className="relative overflow-hidden md:mt-25 md:py-10 bg-linear-to-b from-amber-50 to-orange-100/60 border-b border-orange-200/40 py-16 xs:mt-25 xs:py-10 ">
-            {/* Subtle background decorative blobs for a premium feel */}
-            <div className="absolute top-0 right-0 -z-10 h-72 w-72 rounded-full bg-amber-200/30 blur-3xl" />
-            <div className="absolute bottom-0 left-0 -z-10 h-56 w-56 rounded-full bg-orange-200/20 blur-3xl" />
+      <section className="relative overflow-hidden md:mt-25 md:py-10 bg-linear-to-b from-amber-50 to-orange-100/60 border-b border-orange-200/40 py-16 xs:mt-25 xs:py-10 ">
+        {/* Subtle background decorative blobs for a premium feel */}
+        <div className="absolute top-0 right-0 -z-10 h-72 w-72 rounded-full bg-amber-200/30 blur-3xl" />
+        <div className="absolute bottom-0 left-0 -z-10 h-56 w-56 rounded-full bg-orange-200/20 blur-3xl" />
 
-            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                {/* Small Tag/Badge */}
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-500/10 text-amber-800 mb-2 uppercase tracking-wider border border-amber-500/20">
-                    ✨ Premium Fusion
-                </span>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          {/* Small Tag/Badge */}
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-500/10 text-amber-800 mb-2 uppercase tracking-wider border border-amber-500/20">
+            ✨ Premium Fusion
+          </span>
 
-                {/* Main Heading */}
-                <h1 className=" xs:text-xl  text-4xl md:text-4xl lg:text-6xl font-serif font-bold text-gray-900 leading-tight tracking-tight">
-                    Fusion Flavored Makhana
-                </h1>
+          {/* Main Heading */}
+          <h1 className=" xs:text-xl  text-4xl md:text-4xl lg:text-6xl font-serif font-bold text-gray-900 leading-tight tracking-tight">
+            Fusion Flavored Makhana
+          </h1>
 
-                {/* Subheading / Description */}
-                <p className="xs:text-sm mt-2 text-lg md:text-xl text-gray-600 max-w-2xl mx-auto font-light leading-relaxed">
-                    Where global culinary trends meet the traditional crunch. Experience an exciting blend of unique, bold seasonings crafted for the mindful snacker.
-                </p>
-            </div>
-        </section>
+          {/* Subheading / Description */}
+          <p className="xs:text-sm mt-2 text-lg md:text-xl text-gray-600 max-w-2xl mx-auto font-light leading-relaxed">
+            Where global culinary trends meet the traditional crunch. Experience an exciting blend of unique, bold seasonings crafted for the mindful snacker.
+          </p>
+        </div>
+      </section>
 
       {/* MAIN HERO CONFIGURATION INTERACTIVE DISPLAY */}
       <section className="w-full bg-[#fcfcfd] py-16 xs:py-8 lg:py-24 antialiased text-slate-900">
@@ -279,54 +280,51 @@ const toggleWishlist = async () => {
           <div className="grid xl:grid-cols-12 gap-12 lg:gap-20 items-start">
 
             {/* LEFT COLUMN - CANVAS STAGE AND CONTROL HOVERS */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="relative aspect-[4/3] w-full bg-slate-100 rounded-[32px] overflow-hidden flex items-center justify-center border border-slate-200/40 shadow-sm group/canvas">
-                <div className="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 bg-amber-200/30 blur-3xl rounded-full" />
-                <div className="absolute bottom-0 left-0 -ml-24 -mb-24 w-80 h-80 bg-orange-100/40 blur-3xl rounded-full" />
+            <div className="lg:col-span-7 space-y-8">
+              <div className="relative aspect-[4/3] w-full flex items-center justify-center">
 
                 <Image
-                  src={active || "/product-03.avif"}
+                  src={active || "/makhana-product-image/Fusion Spicy makhana 1st image.webp"}
                   alt={product?.name || "Fusion Makhana"}
-                  width={500}
-                  height={500}
+                  width={700}
+                  height={700}
                   priority
-                  className="relative max-h-[75%] max-w-[75%] w-auto h-auto object-contain transition-all duration-700"
+                  className="relative w-full h-full object-contain transition-all duration-700"
                 />
 
                 {/* THE WISHLIST FLOATING ACTIONS CONTAINER */}
                 <button
                   onClick={toggleWishlist}
-                  className="absolute top-6 right-6 w-12 h-12 rounded-full bg-white/80 backdrop-blur-md border border-slate-200 shadow-sm flex items-center justify-center cursor-pointer transition hover:scale-110 active:scale-95 group/wishlist z-20"
+                  className="absolute top-5 right-5 z-20 w-12 h-12 rounded-full bg-white shadow-lg border border-gray-200 flex items-center justify-center hover:bg-red-50 hover:border-red-200 transition-all duration-300 cursor-pointer"
                 >
                   <Heart
-                    size={20}
-                    className={`transition-colors ${
-                      isInWishlist 
-                        ? "fill-red-500 text-red-500" 
-                        : "text-slate-600 group-hover/wishlist:text-red-500"
-                    }`}
+                    size={22}
+                    className={`transition-colors ${isInWishlist
+                        ? "fill-red-500 text-red-500"
+                        : "text-gray-400 group-hover:text-red-500"
+                      }`}
                   />
                 </button>
               </div>
 
               {/* DYNAMIC VARIATION GALLERY GRID */}
-              <div className="grid grid-cols-4 gap-4">
+              <div className="grid grid-cols-4 gap-8">
                 {images.slice(0, 4).map((img, i) => (
                   <button
                     key={i}
                     onClick={() => setActive(img)}
-                    className={`relative aspect-square rounded-2xl bg-white border transition-all duration-300 cursor-pointer overflow-hidden ${
-                      active === img
+                    className={`relative aspect-square rounded-2xl bg-white border transition-all duration-300 cursor-pointer overflow-hidden ${active === img
                         ? "border-amber-500 ring-4 ring-amber-500/10"
                         : "border-slate-200 hover:border-slate-400"
-                    }`}
+                      }`}
                   >
                     <Image
                       src={img}
                       alt={`Product Thumbnail ${i + 1}`}
-                      fill
-                      sizes="(max-width: 768px) 25vw, 15vw"
-                      className="object-contain p-3"
+                      width={200}
+                      height={200}
+                      unoptimized
+                      className="w-full h-full object-contain p-5"
                     />
                   </button>
                 ))}
@@ -411,11 +409,10 @@ const toggleWishlist = async () => {
                               setSelectedVariant(variant);
                               setQuantity(1);
                             }}
-                            className={`p-3.5 rounded-2xl border text-xs font-bold transition-all duration-300 cursor-pointer ${
-                              isSelected
+                            className={`p-3.5 rounded-2xl border text-xs font-bold transition-all duration-300 cursor-pointer ${isSelected
                                 ? "border-slate-950 bg-slate-950 text-white"
                                 : "border-slate-200 bg-white text-slate-700"
-                            }`}
+                              }`}
                           >
                             {variant.label}
                           </button>
@@ -510,16 +507,43 @@ const toggleWishlist = async () => {
                 </div>
               </div>
 
-              <hr className="border-slate-200/60" />
+              {/* ENHANCED CONTENT SECTION */}
+              <div className="bg-slate-50/80 rounded-2xl p-6 border border-slate-100 shadow-sm mt-8">
+                <h3 className="text-sm font-bold text-slate-900 mb-5">Why you'll love it:</h3>
+                <ul className="space-y-4">
+                  <li className="flex gap-4">
+                    <div className="mt-0.5 w-7 h-7 rounded-full bg-emerald-100 flex items-center justify-center shrink-0 shadow-inner">
+                      <Leaf size={14} className="text-emerald-700" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-extrabold text-slate-800">Bold Fusion Flavors</p>
+                      <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">Unique seasoning combinations inspired by international and Indian taste profiles.</p>
+                    </div>
+                  </li>
+                  <li className="flex gap-4">
+                    <div className="mt-0.5 w-7 h-7 rounded-full bg-amber-100 flex items-center justify-center shrink-0 shadow-inner">
+                      <HeartPulse size={14} className="text-amber-700" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-extrabold text-slate-800">Healthy Snacking Option</p>
+                      <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">Low calorie, high protein and packed with nutrients for guilt-free snacking.</p>
+                    </div>
+                  </li>
+                  <li className="flex gap-4">
+                    <div className="mt-0.5 w-7 h-7 rounded-full bg-blue-100 flex items-center justify-center shrink-0 shadow-inner">
+                      <ShieldCheck size={14} className="text-blue-700" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-extrabold text-slate-800">Premium Roasted Quality</p>
+                      <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">Perfectly roasted fox nuts processed hygienically for maximum freshness and crunch.</p>
+                    </div>
+                  </li>
+                </ul>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-semibold text-slate-700">
-                <div className="flex items-center gap-2.5">
-                  <ShieldCheck size={16} className="text-amber-600" />
-                  <span>Premium Quality Certified</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <HelpCircle size={16} className="text-amber-600" />
-                  <span>24/7 Corporate Support</span>
+                <div className="mt-6 pt-5 border-t border-slate-200/80 flex flex-wrap gap-2">
+                  <span className="px-3 py-1.5 bg-white border border-slate-200 shadow-xs rounded-lg text-[10px] font-bold text-slate-600 tracking-wide uppercase">🌾 Gluten Free</span>
+                  <span className="px-3 py-1.5 bg-white border border-slate-200 shadow-xs rounded-lg text-[10px] font-bold text-slate-600 tracking-wide uppercase">🌱 Vegan Friendly</span>
+                  <span className="px-3 py-1.5 bg-white border border-slate-200 shadow-xs rounded-lg text-[10px] font-bold text-slate-600 tracking-wide uppercase">🔥 Roasted, Not Fried</span>
                 </div>
               </div>
             </div>
@@ -538,7 +562,7 @@ const toggleWishlist = async () => {
             Why Choose Premium Fusion Spicy Makhana?
           </h2>
           <p className="text-gray-700 max-w-3xl mx-auto mb-14 text-lg leading-relaxed">
-            Discover the ideal sweet twist to <span className="font-semibold text-amber-600">Makhana fox nuts</span> in India. Balanced with clean health profiles, directly supplied, and delivering <span className="font-semibold">guaranteed gourmet satisfaction</span> to power your day without the sugar crashes.
+            Discover the bold and spicy twist to <span className="font-semibold text-amber-600">Makhana fox nuts</span> in India. Balanced with clean health profiles, directly supplied, and delivering <span className="font-semibold">guaranteed gourmet satisfaction</span> to power your day with exciting, fiery flavors.
           </p>
 
           <div className="grid xl:grid-cols-4 md:grid-cols-2 gap-8">
@@ -574,11 +598,11 @@ const toggleWishlist = async () => {
             <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-amber-300/40 to-orange-300/40 blur-sm opacity-70 group-hover:opacity-100 transition"></div>
             <div className="relative bg-white/60 backdrop-blur-xl rounded-3xl p-4 shadow-xl">
               <Image
-                src="/product-03.avif"
-                alt="Premium Fusion Makhana Showcase"
+                src="/makhana-product-image/Fusion Spicy makhana 1st image.webp"
+                alt="Premium Fusion Spicy Makhana Showcase"
                 width={600}
                 height={500}
-                className="rounded-2xl object-cover group-hover:scale-105 transition duration-500"
+                className="rounded-2xl object-contain p-6 group-hover:scale-105 transition duration-500 w-full h-full"
               />
             </div>
           </div>
@@ -586,7 +610,7 @@ const toggleWishlist = async () => {
           <div data-aos="fade-left">
             <span className="text-sm font-semibold text-amber-600 uppercase tracking-wider">Product Details</span>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-amber-800 mt-2 leading-tight">
-              Premium Sweet Makhana <br />
+              Premium Fusion Spicy Makhana <br />
               <span className="bg-gradient-to-r from-amber-600 to-orange-500 text-transparent bg-clip-text">
                 Specifications & Flavor Fusion
               </span>
@@ -633,12 +657,12 @@ const toggleWishlist = async () => {
             Explore More Products
           </h2>
 
-          <div className="grid lg:grid-cols-2 xl:grid-cols-4  gap-12">
+          <div className="grid lg:grid-cols-2 xl:grid-cols-4 gap-6">
             {[
-              { name: "Plain Classic Makhana", desc: "Premium quality roasted fox nuts for daily healthy snapping.", img: "/plain-makhana-nirvana-nuts.avif", link: "/plain-makhana" },
-              { name: "Modern Spicy Makhana", desc: "Light, crunchy and perfectly roasted for daily healthy snacking.", img: "/product-02.avif", link: "/modern-makhana" },
-              { name: "Sweet Makhana", desc: "Modern flavors designed for a premium experience.", img: "/product-04.avif", link: "/sweet-makhana" },
-              { name: "Whey Protein", desc: "Clean, high-quality protein for strength and recovery.", img: "/whey-protein-07.avif", link: "/whey-protein" },
+              { name: "Plain Classic Makhana", desc: "Premium quality roasted fox nuts for daily healthy snacking.", img: "/makhana-product-image/plain classic makhana 1st image.webp", link: "/plain-makhana" },
+              { name: "Sweet Makhana", desc: "A subtle sweetness crafted for guilt-free indulgence.", img: "/makhana-product-image/Sweet Makhana 1st image.webp", link: "/sweet-makhana" },
+              { name: "Fusion Makhana", desc: "Modern flavors designed for a premium experience.", img: "/makhana-product-image/Fusion Spicy makhana 1st image.webp", link: "/fusion-makhana" },
+              { name: "Modern Savory Makhana", desc: "Light, crunchy and perfectly roasted for daily healthy snacking.", img: "/makhana-product-image/Modern Spicy Makhana 1st image.png", link: "/modern-makhana" },
             ].map((item, index) => (
               <div key={index} data-aos="fade-up" data-aos-delay={index * 100} className="group">
                 <div className="rounded-3xl bg-white/80 backdrop-blur-xl shadow-sm hover:shadow-xl transition-all duration-500 p-4">
@@ -646,9 +670,9 @@ const toggleWishlist = async () => {
                     <Image
                       src={item.img}
                       alt={item.name}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 25vw"
-                      className="object-fill transition duration-700 ease-out group-hover:scale-[1.05]"
+                      width={400}
+                      height={400}
+                      className="object-contain p-6 w-full h-full transition duration-700 ease-out group-hover:scale-[1.05]"
                     />
                   </div>
 
@@ -695,10 +719,10 @@ const toggleWishlist = async () => {
         </div>
       </section>
 
-            {/* SOCIAL PROOF REVIEWS SYSTEM */}
+      {/* SOCIAL PROOF REVIEWS SYSTEM */}
       <section className="relative py-28 xs:py-8 bg-linear-to-b from-amber-50 via-orange-50 to-yellow-50 overflow-hidden">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-125 h-62.5 bg-amber-300/40 blur-[120px] rounded-full"></div>
-        
+
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
             <p data-aos="fade-up" className="text-sm font-semibold tracking-widest text-amber-600 uppercase mb-3">Customer Reviews</p>

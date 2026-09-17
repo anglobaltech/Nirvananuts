@@ -1,5 +1,3 @@
-
-
 export const metadata = {
   title: "Buy Sweet Premium Makhana Online – Premium Roasted Snacks | Nirvana Nuts",
   description:
@@ -30,7 +28,7 @@ export const metadata = {
       },
     ],
     locale: "en_IN",
-    type: "video.other", // Product details fallback layer
+    type: "website",
   },
   twitter: {
     card: "summary_large_image",

@@ -6,12 +6,12 @@ export const metadata = {
   description:
     "Connect with Nirvana Nuts for product inquiries, wholesale orders, or corporate distribution. We offer premium roasted makhana and healthy fitness supplements.",
   alternates: {
-    canonical: "https://nirvananuts.in/contact",
+    canonical: "https://www.nirvananuts.com/contact",
   },
   openGraph: {
     title: "Contact Nirvana Nuts | Premium Snacks",
     description: "Get in touch for bulk orders and wholesale partnership opportunities.",
-    url: "https://nirvananuts.in/contact",
+    url: "https://www.nirvananuts.com/contact",
     type: "website",
   }
 };
@@ -23,7 +23,7 @@ export default function Page() {
     "@type": "ContactPage",
     "name": "Nirvana Nuts Contact Page",
     "description": "Corporate contact gateway for wholesale and customer support.",
-    "url": "https://nirvananuts.in/contact"
+    "url": "https://www.nirvananuts.com/contact"
   };
 
   return (

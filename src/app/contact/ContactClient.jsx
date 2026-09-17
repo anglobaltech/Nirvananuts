@@ -8,7 +8,7 @@ import "react-toastify/dist/ReactToastify.css";
 import Image from "next/image";
 
 const ContactClient = () => {
-  const formRef = useRef(null);
+  const formRef = useRef(null); 
   const recaptchaRef = useRef(null);
 
   const [captchaToken, setCaptchaToken] = useState(null);

@@ -132,7 +132,7 @@ export default function ModernMakhanaPage() {
         };
         sessionStorage.setItem("directCheckoutItem", JSON.stringify(checkoutPayload));
         toast.success("Redirecting to checkout...");
-        window.location.href = "/customer/checkout";
+        window.location.href = "/customer/cart";
       }
     } catch (error) {
       console.error("Action Execution Failure:", error);
@@ -206,13 +206,14 @@ useEffect(() => {
           if (modernProduct?.variants?.length > 0) {
             setSelectedVariant(modernProduct.variants[0]);
           }
-          if (modernProduct?.images?.length > 0) {
-            setImages(modernProduct.images);
-            setActive(modernProduct.images[0]);
-          } else if (modernProduct?.mainImage) {
-            setImages([modernProduct.mainImage]);
-            setActive(modernProduct.mainImage);
-          }
+          const staticImages = [
+            "/makhana-product-image/Modern Spicy Makhana 1st image.png",
+            "/makhana-product-image/Modern Spicy Makhana 2nd image.png",
+            "/makhana-product-image/Modern Spicy Makhana 3rd image.webp",
+            "/makhana-product-image/Modern Spicy Makhana 4th image.webp"
+          ];
+          setImages(staticImages);
+          setActive(staticImages[0]);
         }
       } catch (error) {
         console.error(error);
@@ -290,49 +291,46 @@ useEffect(() => {
           <div className="grid xl:grid-cols-12 gap-12 lg:gap-20 items-start">
             
             {/* LEFT SIDE: GALLERY STAGE */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="relative aspect-[4/3] w-full bg-slate-100 rounded-[32px] overflow-hidden flex items-center justify-center border border-slate-200/40 shadow-xs group/canvas">
-<button
-  onClick={handleWishlist}
-  className="absolute top-5 right-5 z-20 w-12 h-12 rounded-full bg-white shadow-lg border border-gray-200 flex items-center justify-center hover:bg-red-50 hover:border-red-200 transition-all duration-300 cursor-pointer"
->
-  <Heart
-  size={22}
-  className={wish ? "text-red-500 fill-red-500" : "text-red-500"}
-/>
-</button>
-                <div className="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 bg-amber-200/30 blur-3xl rounded-full" />
-                <div className="relative w-[75%] h-[75%] transition-transform duration-700 ease-out group-hover/canvas:scale-[1.03]">
-                  <Image
-                    src={active || "/product-02.avif"}
-                    alt={product?.name || "Product Profile View"}
-                    fill
-                    sizes="(max-w-768px) 100vw, 700px"
-                    priority
-                    className="object-contain drop-shadow-[0_24px_48px_rgba(15,23,42,0.08)]"
+            <div className="lg:col-span-7 space-y-8">
+              <div className="relative aspect-[4/3] w-full flex items-center justify-center">
+                <button
+                  onClick={handleWishlist}
+                  className="absolute top-5 right-5 z-20 w-12 h-12 rounded-full bg-white shadow-lg border border-gray-200 flex items-center justify-center hover:bg-red-50 hover:border-red-200 transition-all duration-300 cursor-pointer"
+                >
+                  <Heart
+                    size={22}
+                    className={`transition-all duration-300 ${wish ? "fill-red-500 text-red-500" : "text-gray-400"}`}
                   />
-                </div>
+                </button>
+
+                <Image
+                  src={active || "/makhana-product-image/Modern Spicy Makhana 1st image.png"}
+                  alt={product?.name || "Modern Flavored Makhana"}
+                  width={700}
+                  height={700}
+                  unoptimized
+                  className="relative w-full h-full object-contain transition-all duration-700"
+                />
               </div>
 
               {/* THUMBNAILS */}
-              <div className="grid grid-cols-4 gap-4">
+              <div className="grid grid-cols-4 gap-8">
                 {images.slice(0, 4).map((img, i) => (
                   <button
                     key={i}
                     onClick={() => setActive(img)}
-                    className={`relative aspect-square rounded-2xl bg-white border transition-all duration-300 focus:outline-hidden group/thumb cursor-pointer ${
-                      active === img ? "border-amber-500 ring-4 ring-amber-500/10 shadow-sm" : "border-slate-200 hover:border-slate-400"
+                    className={`relative aspect-square rounded-2xl bg-white border transition-all duration-300 focus:outline-hidden cursor-pointer ${
+                      active === img ? "border-amber-500 ring-4 ring-amber-500/10" : "border-slate-200 hover:border-slate-400"
                     }`}
                   >
-                    <div className="relative w-full h-full p-3 transition duration-300 group-hover/thumb:scale-105">
-                      <Image
-                        src={img}
-                        alt={`Product dynamic view ${i + 1}`}
-                        fill
-                        sizes="150px"
-                        className="object-contain p-2"
-                      />
-                    </div>
+                    <Image
+                      src={img}
+                      alt={`Product dynamic view ${i + 1}`}
+                      width={200}
+                      height={200}
+                      unoptimized
+                      className="w-full h-full object-contain p-5"
+                    />
                   </button>
                 ))}
               </div>
@@ -465,10 +463,44 @@ useEffect(() => {
                 </div>
               </div>
 
-              <hr className="border-slate-200/60" />
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-semibold text-slate-700">
-                <div className="flex items-center gap-2.5"><ShieldCheck size={16} className="text-amber-600" /> <span>Premium Quality Guaranteed</span></div>
-                <div className="flex items-center gap-2.5"><HelpCircle size={16} className="text-amber-600" /> <span>24/7 Dedicated Brand Support</span></div>
+              {/* ENHANCED CONTENT SECTION */}
+              <div className="bg-slate-50/80 rounded-2xl p-6 border border-slate-100 shadow-sm mt-8">
+                <h3 className="text-sm font-bold text-slate-900 mb-5">Why you'll love it:</h3>
+                <ul className="space-y-4">
+                  <li className="flex gap-4">
+                    <div className="mt-0.5 w-7 h-7 rounded-full bg-emerald-100 flex items-center justify-center shrink-0 shadow-inner">
+                      <Leaf size={14} className="text-emerald-700" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-extrabold text-slate-800">Gourmet Spiced Flavors</p>
+                      <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">Perfectly roasted lotus seeds infused with modern, bold artisanal spices for an explosive taste.</p>
+                    </div>
+                  </li>
+                  <li className="flex gap-4">
+                    <div className="mt-0.5 w-7 h-7 rounded-full bg-amber-100 flex items-center justify-center shrink-0 shadow-inner">
+                      <HeartPulse size={14} className="text-amber-700" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-extrabold text-slate-800">Guilt-Free Snacking</p>
+                      <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">Low in cholesterol, fat, and sodium. The ideal crunch for weight management and satisfying those midnight cravings.</p>
+                    </div>
+                  </li>
+                  <li className="flex gap-4">
+                    <div className="mt-0.5 w-7 h-7 rounded-full bg-blue-100 flex items-center justify-center shrink-0 shadow-inner">
+                      <Dumbbell size={14} className="text-blue-700" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-extrabold text-slate-800">Powerhouse of Nutrition</p>
+                      <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">Packed with high-quality protein, fiber, magnesium, and essential antioxidants for your daily energy and gut health.</p>
+                    </div>
+                  </li>
+                </ul>
+
+                <div className="mt-6 pt-5 border-t border-slate-200/80 flex flex-wrap gap-2">
+                   <span className="px-3 py-1.5 bg-white border border-slate-200 shadow-xs rounded-lg text-[10px] font-bold text-slate-600 tracking-wide uppercase">🌾 Gluten Free</span>
+                   <span className="px-3 py-1.5 bg-white border border-slate-200 shadow-xs rounded-lg text-[10px] font-bold text-slate-600 tracking-wide uppercase">🌱 Vegan Friendly</span>
+                   <span className="px-3 py-1.5 bg-white border border-slate-200 shadow-xs rounded-lg text-[10px] font-bold text-slate-600 tracking-wide uppercase">🔥 Roasted, Not Fried</span>
+                </div>
               </div>
             </div>
           </div>
@@ -503,7 +535,7 @@ useEffect(() => {
       <section className="relative py-24 xs:py-8 bg-linear-to-br from-orange-50 via-amber-50 to-yellow-50 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
           <div data-aos="zoom-in" className="relative bg-white/60 backdrop-blur-xl rounded-3xl p-4 shadow-xl aspect-square w-full max-w-[600px]">
-            <Image src="/product-02.avif" alt="Premium Modern Flavored Makhana" fill className="rounded-2xl object-cover p-4" />
+            <Image src="/makhana-product-image/Modern Spicy Makhana 1st image.png" alt="Premium Modern Flavored Makhana" fill className="rounded-2xl object-contain p-6" />
           </div>
           <div data-aos="fade-left">
             <span className="text-sm font-semibold text-amber-600 uppercase tracking-wider">Product Details</span>
@@ -529,17 +561,17 @@ useEffect(() => {
       <section className="relative py-28 xs:py-8 bg-linear-to-b from-[#f9fafb] via-[#fdfcfb] to-[#f7f7f7]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 data-aos="fade-up" className="text-4xl font-semibold text-center text-gray-900 mb-20">Explore Our Full Range</h2>
-          <div className="grid md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-12">
-            {[
-              { name: "Plain Classic Makhana", desc: "Light, crunchy and perfectly roasted.", img: "/plain-makhana-nirvana-nuts.avif", link: "/plain-makhana" },
-              { name: "Sweet Makhana", desc: "Crunchy, lightly sweet quality fox nuts.", img: "/product-03.avif", link: "/sweet-makhana" },
-              { name: "Fusion Makhana", desc: "Modern cross-cultural flavors.", img: "/product-04.avif", link: "/fusion-makhana" },
-              { name: "Whey Protein", desc: "High-quality supplement for muscle growth.", img: "/whey-protein-07.avif", link: "/whey-protein" },
-            ].map((item, index) => (
-              <div key={index} data-aos="fade-up" data-aos-delay={index * 100} className="bg-white/80 backdrop-blur-xl shadow-sm rounded-3xl p-4 flex flex-col justify-between">
-                <div className="relative w-full h-60 overflow-hidden rounded-2xl">
-                  <Image src={item.img} alt={item.name} fill className="object-fill transition duration-700 hover:scale-[1.05]" />
-                </div>
+            <div className="grid md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-6">
+              {[
+                { name: "Plain Classic Makhana", desc: "Light, crunchy and perfectly roasted.", img: "/makhana-product-image/plain classic makhana 1st image.webp", link: "/plain-makhana" },
+                { name: "Sweet Makhana", desc: "Crunchy, lightly sweet quality fox nuts.", img: "/makhana-product-image/Sweet Makhana 1st image.webp", link: "/sweet-makhana" },
+                { name: "Fusion Makhana", desc: "Modern cross-cultural flavors.", img: "/makhana-product-image/Fusion Spicy makhana 1st image.webp", link: "/fusion-makhana" },
+                { name: "Modern Savory Makhana", desc: "Light, crunchy and perfectly roasted for daily healthy snacking.", img: "/makhana-product-image/Modern Spicy Makhana 1st image.png", link: "/modern-makhana" },
+              ].map((item, index) => (
+                <div key={index} data-aos="fade-up" data-aos-delay={index * 100} className="bg-white/80 backdrop-blur-xl shadow-sm rounded-3xl p-4 flex flex-col justify-between">
+                  <div className="relative w-full h-60 overflow-hidden rounded-2xl">
+                    <Image src={item.img} alt={item.name} width={400} height={400} className="w-full h-full object-contain p-6 transition duration-700 hover:scale-[1.05]" />
+                  </div>
                 <div className="mt-6 px-2">
                   <h3 className="text-lg font-semibold text-gray-900">{item.name}</h3>
                   <p className="text-sm text-gray-500 mt-2">{item.desc}</p>

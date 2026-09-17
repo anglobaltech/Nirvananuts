@@ -9,6 +9,9 @@ export const metadata = {
     "healthy snacks India",
     "makhana price India"
   ],
+  alternates: {
+    canonical: "https://www.nirvananuts.com/plain-makhana",
+  },
 };
 
 import PlainMakhanaClient from "./PlainMakhanaClient";

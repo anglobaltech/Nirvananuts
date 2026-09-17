@@ -168,7 +168,7 @@ export default function PlainMakhanaPage() {
 
         // PRODUCTION CLIENT COMPILATION FIX: Force absolute browser redirect handshake
         // This prevents Next.js client routing from racing ahead of Firebase auth status
-        window.location.href = "/customer/checkout";
+        window.location.href = "/customer/cart";
       }
 
     } catch (error) {
@@ -267,15 +267,15 @@ export default function PlainMakhanaPage() {
         if (plainProduct) {
           setProduct(plainProduct);
 
-          // Dynamic Images
-          if (
-            plainProduct?.images &&
-            Array.isArray(plainProduct.images) &&
-            plainProduct.images.length > 0
-          ) {
-            setImages(plainProduct.images);
-            setActive(plainProduct.images[0]);
-          }
+          // Use static local images for Plain Makhana instead of Firebase
+          const staticImages = [
+            "/makhana-product-image/plain classic makhana 1st image.webp",
+            "/makhana-product-image/plain classic makhana  2nd image.webp",
+            "/makhana-product-image/plain classic makhana 3rd image.png",
+            "/makhana-product-image/plain classic makhana  4th image.webp"
+          ];
+          setImages(staticImages);
+          setActive(staticImages[0]);
 
           // Variants
           if (
@@ -331,13 +331,13 @@ export default function PlainMakhanaPage() {
       {/* HERO SECTION */}
       <section className="w-full bg-[#fcfcfd] py-16 lg:py-24 antialiased text-slate-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid xl:grid-cols-12 gap-12 lg:gap-20 items-start">
+          <div className="grid xl:grid-cols-12 gap-6 lg:gap-10 items-start">
 
             {/* LEFT SIDE */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-7 space-y-8">
 
               {/* MAIN IMAGE */}
-              <div className="relative aspect-[4/3] w-full bg-slate-100 rounded-[32px] overflow-hidden flex items-center justify-center border border-slate-200/40 shadow-xs group/canvas">
+              <div className="relative aspect-[4/3] w-full flex items-center justify-center">
 
                 <button
                   onClick={handleWishlist}
@@ -351,22 +351,19 @@ export default function PlainMakhanaPage() {
                       }`}
                   />
                 </button>
-                <div className="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 bg-amber-200/30 blur-3xl rounded-full" />
-
-                <div className="absolute bottom-0 left-0 -ml-24 -mb-24 w-80 h-80 bg-orange-100/40 blur-3xl rounded-full" />
 
                 <Image
-                  src={active || "/plain-makhana-nirvana-nuts.avif"}
+                  src={active || "/makhana-product-image/plain classic makhana 1st image.webp"}
                   alt={product?.name || "Plain Makhana"}
                   width={700}
                   height={700}
                   unoptimized
-                  className="relative max-h-[75%] max-w-[75%] w-auto h-auto object-contain transition-all duration-700"
+                  className="relative w-full h-full object-contain transition-all duration-700"
                 />
               </div>
 
               {/* THUMBNAILS */}
-              <div className="grid grid-cols-4 gap-4">
+              <div className="grid grid-cols-4 gap-8">
                 {images.slice(0, 4).map((img, i) => (
                   <button
                     key={i}
@@ -382,7 +379,7 @@ export default function PlainMakhanaPage() {
                       width={200}
                       height={200}
                       unoptimized
-                      className="w-full h-full object-contain p-3"
+                      className="w-full h-full object-contain p-2"
                     />
                   </button>
                 ))}
@@ -390,7 +387,7 @@ export default function PlainMakhanaPage() {
             </div>
 
             {/* RIGHT SIDE */}
-            <div className="lg:col-span-5 space-y-8 lg:pt-2">
+            <div className="lg:col-span-5 space-y-5 lg:pt-2">
 
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
@@ -582,18 +579,43 @@ export default function PlainMakhanaPage() {
                 </div>
               </div>
 
-              <hr className="border-slate-200/60" />
+              {/* ENHANCED CONTENT SECTION */}
+              <div className="bg-slate-50/80 rounded-2xl p-6 border border-slate-100 shadow-sm">
+                <h3 className="text-sm font-bold text-slate-900 mb-5">Why you'll love it:</h3>
+                <ul className="space-y-4">
+                  <li className="flex gap-4">
+                    <div className="mt-0.5 w-7 h-7 rounded-full bg-emerald-100 flex items-center justify-center shrink-0 shadow-inner">
+                      <Leaf size={14} className="text-emerald-700" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-extrabold text-slate-800">100% Natural & Organic</p>
+                      <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">Sourced directly from pristine lotus ponds, perfectly roasted without any chemicals, preservatives, or artificial flavors.</p>
+                    </div>
+                  </li>
+                  <li className="flex gap-4">
+                    <div className="mt-0.5 w-7 h-7 rounded-full bg-amber-100 flex items-center justify-center shrink-0 shadow-inner">
+                      <HeartPulse size={14} className="text-amber-700" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-extrabold text-slate-800">Guilt-Free Snacking</p>
+                      <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">Low in cholesterol, fat, and sodium. The ideal crunch for weight management and satisfying those midnight cravings.</p>
+                    </div>
+                  </li>
+                  <li className="flex gap-4">
+                    <div className="mt-0.5 w-7 h-7 rounded-full bg-blue-100 flex items-center justify-center shrink-0 shadow-inner">
+                      <Dumbbell size={14} className="text-blue-700" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-extrabold text-slate-800">Powerhouse of Nutrition</p>
+                      <p className="text-[11px] text-slate-500 mt-1 leading-relaxed">Packed with high-quality protein, fiber, magnesium, and essential antioxidants for your daily energy and gut health.</p>
+                    </div>
+                  </li>
+                </ul>
 
-              {/* FEATURES */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-semibold text-slate-700">
-                <div className="flex items-center gap-2.5">
-                  <ShieldCheck size={16} className="text-amber-600" />
-                  <span>Premium Quality</span>
-                </div>
-
-                <div className="flex items-center gap-2.5">
-                  <HelpCircle size={16} className="text-amber-600" />
-                  <span>24/7 Support</span>
+                <div className="mt-6 pt-5 border-t border-slate-200/80 flex flex-wrap gap-2">
+                   <span className="px-3 py-1.5 bg-white border border-slate-200 shadow-xs rounded-lg text-[10px] font-bold text-slate-600 tracking-wide uppercase">🌾 Gluten Free</span>
+                   <span className="px-3 py-1.5 bg-white border border-slate-200 shadow-xs rounded-lg text-[10px] font-bold text-slate-600 tracking-wide uppercase">🌱 Vegan Friendly</span>
+                   <span className="px-3 py-1.5 bg-white border border-slate-200 shadow-xs rounded-lg text-[10px] font-bold text-slate-600 tracking-wide uppercase">🔥 Roasted, Not Fried</span>
                 </div>
               </div>
             </div>
@@ -616,7 +638,7 @@ export default function PlainMakhanaPage() {
             our makhana ensures <span className="font-semibold">premium quality, purity, and nutrition</span> for your healthy lifestyle.
           </p>
 
-          <div className="grid md:grid-cols-1 lg:grid-cols-4 gap-8">
+          <div className="grid md:grid-cols-1 lg:grid-cols-4 gap-6">
             {[
               { icon: Leaf, title: "100% Natural Makhana", desc: "Pure fox nuts with no chemicals, no preservatives – a truly natural Indian snack." },
               { icon: ShieldCheck, title: "Hygienic & Premium Quality", desc: "Carefully cleaned, sorted, and packed to maintain freshness and quality." },
@@ -649,7 +671,7 @@ export default function PlainMakhanaPage() {
             <div className="absolute inset-0 rounded-3xl bg-linear-to-tr from-amber-300/40 to-orange-300/40 blur-sm opacity-70 group-hover:opacity-100 transition"></div>
             <div className="relative bg-white/60 backdrop-blur-xl rounded-3xl p-4 shadow-xl">
               <Image
-                src="/product-01.avif"
+                src="/makhana-product-image/1st image.png"
                 alt="Premium Plain Makhana"
                 width={600}
                 height={500}
@@ -711,22 +733,22 @@ export default function PlainMakhanaPage() {
             Explore More Products
           </h2>
 
-          <div className="grid md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-12">
+          <div className="grid md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-6">
             {[
-              { name: "Modern Makhana", desc: "Light, crunchy and perfectly roasted for daily healthy snacking.", img: "/product-02.avif", link: "/modern-makhana" },
-              { name: "Sweet Makhana", desc: "A subtle sweetness crafted for guilt-free indulgence.", img: "/product-03.avif", link: "/sweet-makhana" },
-              { name: "Fusion Makhana", desc: "Modern flavors designed for a premium experience.", img: "/product-04.avif", link: "/fusion-makhana" },
-              { name: "Whey Protein", desc: "Clean, high-quality protein for strength and recovery.", img: "/whey-protein-07.avif", link: "/whey-protein" },
+              { name: "Plain Classic Makhana", desc: "Premium quality roasted fox nuts for daily healthy snacking.", img: "/makhana-product-image/plain classic makhana 1st image.webp", link: "/plain-makhana" },
+              { name: "Sweet Makhana", desc: "A subtle sweetness crafted for guilt-free indulgence.", img: "/makhana-product-image/Sweet Makhana 1st image.webp", link: "/sweet-makhana" },
+              { name: "Fusion Makhana", desc: "Modern flavors designed for a premium experience.", img: "/makhana-product-image/Fusion Spicy makhana 1st image.webp", link: "/fusion-makhana" },
+              { name: "Modern Savory Makhana", desc: "Light, crunchy and perfectly roasted for daily healthy snacking.", img: "/makhana-product-image/Modern Spicy Makhana 1st image.png", link: "/modern-makhana" },
             ].map((item, index) => (
               <div key={index} data-aos="fade-up" data-aos-delay={index * 100} className="group">
-                <div className="rounded-3xl bg-white/80 backdrop-blur-xl shadow-sm hover:shadow-xl transition-all duration-500 p-4">
+                <div className="rounded-3xl bg-white/80 backdrop-blur-xl shadow-sm hover:shadow-xl transition-all duration-500 p-2">
                   <div className="overflow-hidden rounded-2xl">
                     <Image
                       src={item.img}
                       alt={item.name}
                       width={400}
                       height={400}
-                      className="w-full h-60 object-fill transition duration-700 ease-out group-hover:scale-[1.05]"
+                      className="w-full h-60 object-contain p-2 transition duration-700 ease-out group-hover:scale-[1.05]"
                     />
                   </div>
 

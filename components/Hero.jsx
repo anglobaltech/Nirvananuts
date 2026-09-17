@@ -1,7 +1,7 @@
 "use client"
 import Image from 'next/image';
 import Link from 'next/link';
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useRef } from 'react'
 import { ArrowRight, Leaf, ShieldCheck, Heart, Dumbbell, Star, Truck, Award, Lock, ChevronLeft, ChevronRight } from "lucide-react";
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -13,47 +13,40 @@ import { toast } from "react-toastify";
 
 const slides = [
   {
-    heading: "Classic Salted Makhana",
+    heading: "Plain Classic Makhana",
     title: "Healthy Roasted Fox Nuts",
-    description: "Buy makhana online in India with our classic salted fox nuts. A light, roasted healthy snack rich in protein, fiber, and antioxidants—perfect for guilt-free daily munching.",
-    image: "/Classic-Salted-Flavors.avif",
-    alt: "Classic Salted Makhana healthy roasted fox nuts snack India Nirvana Nuts"
+    description: "Premium quality roasted fox nuts for daily healthy snacking.",
+    image: "/plain-classic-makhana-home.webp",
+    alt: "Plain Classic Makhana healthy roasted fox nuts snack India Nirvana Nuts"
   },
   {
-    heading: "Modern Savory Flavored Makhana",
+    heading: "Modern Savory Makhana",
     title: "Bold Taste, Healthy Choice",
-    description: "Shop flavored makhana online in India and enjoy crunchy fox nuts with modern savory spices. A nutritious snack option loaded with taste, low calories, and clean ingredients.",
-    image: "/Modern Savory Flavors.avif",
-    alt: "Modern Savory Flavored Makhana roasted fox nuts healthy snack option India"
+    description: "Light, crunchy and perfectly roasted for daily healthy snacking.",
+    image: "/modern-savory-makhana-home.webp",
+    alt: "Modern Savory Makhana roasted fox nuts healthy snack option India"
   },
   {
-    heading: "Sweet Gourmet Makhana",
+    heading: "Fusion Makhana",
+    title: "Bold Flavors, Perfect Crunch",
+    description: "Modern flavors designed for a premium experience.",
+    image: "/fusion-makhana-home.webp",
+    alt: "Fusion Makhana healthy roasted fox nuts fiery snack India Nirvana Nuts"
+  },
+  {
+    heading: "Sweet Makhana",
     title: "Luxury Snacking Redefined",
-    description: "Order premium sweet makhana online in India made from high-quality fox nuts. A delicious healthy snack alternative to sweets, combining natural flavor, crunch, and nutrition.",
-    image: "/Sweet Gourmet Flavors.avif",
-    alt: "Premium Sweet Gourmet Makhana healthy premium fox nuts dessert variant"
-  },
-  {
-    heading: "Fusion Spicy Makhana",
-    title: "Fiery Flavor, Healthy Crunch",
-    description: "Discover spicy makhana online in India crafted with bold Indian flavors. These roasted fox nuts are a protein-rich healthy snack, ideal for tea-time cravings and fitness diets.",
-    image: "/Fusion Spicy.avif",
-    alt: "Fusion Spicy Makhana spicy roasted fox nuts healthy protein rich snack"
-  },
-  {
-    heading: "Bulk Whey Protein 20kg",
-    title: "Pure, High-Quality Protein Powder",
-    description: "Buy whey protein in bulk online in India with premium quality assurance. Ideal for gyms and brands, this high-protein supplement supports muscle growth, recovery, and performance.",
-    image: "/whey.avif",
-    alt: "Bulk Whey Protein 20kg commercial packaging muscle growth fitness gym supplement supplier India"
+    description: "A subtle sweetness crafted for guilt-free indulgence.",
+    image: "/sweet-makhana-home.webp",
+    alt: "Sweet Makhana healthy premium fox nuts dessert variant"
   }
 ];
 
 const dryfruits = [
   {
-    name: "Classic Salted Makhana",
+    name: "Plain Classic Makhana",
     image: "/salted makhana.avif",
-    alt: "Classic salted makhana healthy roasted fox nuts snack India",
+    alt: "Plain Classic Makhana healthy roasted fox nuts snack India",
     link: "/plain-makhana",
     color: "text-amber-700",
     badge: "Bestseller",
@@ -61,23 +54,23 @@ const dryfruits = [
   {
     name: "Modern Savory Makhana",
     image: "/modern savory flavors makhana.avif",
-    alt: "Modern savory makhana flavored fox nuts healthy snack India",
+    alt: "Modern Savory Makhana flavored fox nuts healthy snack India",
     link: "/modern-makhana",
     color: "text-amber-800",
     badge: "Popular",
   },
   {
-    name: "Sweet Gourmet Makhana",
+    name: "Sweet Makhana",
     image: "/sweet flavors makhana.avif",
-    alt: "Sweet gourmet makhana healthy fox nuts dessert snack India",
+    alt: "Sweet Makhana healthy fox nuts dessert snack India",
     link: "/sweet-makhana",
     color: "text-amber-600",
     badge: "New",
   },
   {
-    name: "Fusion Spicy Makhana",
+    name: "Fusion Makhana",
     image: "/Fusion.avif",
-    alt: "Fusion spicy makhana masala fox nuts healthy snack India",
+    alt: "Fusion Makhana masala fox nuts healthy snack India",
     link: "/fusion-makhana",
     color: "text-red-700",
     badge: "Hot",
@@ -135,10 +128,18 @@ const trustBadges = [
   { icon: Lock, title: "Secure Checkout", subtitle: "Safe & encrypted" },
 ];
 
+const proteinImages = [
+  "/entc-protein.jpeg",
+  "/valley-queen-protein.jpeg",
+  "/sunpro-whey-protein-concentrate-wpc-80 (1).webp"
+];
+
 
 const Hero = () => {
+  const [proteinSliderIndex, setProteinSliderIndex] = useState(0);
   const [slider, setSlider] = useState(0);
-  const [activeIndex, setActiveIndex] = useState(null);
+  const sliderDirection = useRef(1);
+  const [activeIndices, setActiveIndices] = useState([]);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [reviews, setReviews] = useState([]);
@@ -152,6 +153,13 @@ const Hero = () => {
       once: true,
       easing: 'ease-out-cubic',
     });
+  }, []);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setProteinSliderIndex((prev) => (prev + 1) % proteinImages.length);
+    }, 5000);
+    return () => clearInterval(timer);
   }, []);
 
 
@@ -177,24 +185,33 @@ const Hero = () => {
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setSlider((prev) => (prev + 1) % slides.length);
-    }, 6000);
+      setSlider((prev) => {
+        if (prev === slides.length - 1) {
+          sliderDirection.current = -1;
+        } else if (prev === 0) {
+          sliderDirection.current = 1;
+        }
+        return prev + sliderDirection.current;
+      });
+    }, 5000);
     return () => clearInterval(timer);
   }, []);
 
   const toggleFAQ = (index) => {
-    setActiveIndex(activeIndex === index ? null : index);
+    setActiveIndices((prev) =>
+      prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]
+    );
   };
 
   useEffect(() => {
     setReviews(initialReviews);
-    
+
     const updateCards = () => {
       if (window.innerWidth >= 1024) setCardsPerView(3);
       else if (window.innerWidth >= 768) setCardsPerView(2);
       else setCardsPerView(1);
     };
-    
+
     updateCards();
     window.addEventListener("resize", updateCards);
     return () => window.removeEventListener("resize", updateCards);
@@ -215,135 +232,107 @@ const Hero = () => {
     <div className='min-h-screen w-full bg-[#FFFCF7] text-neutral-800 antialiased mt-16 xs:mt-20 overflow-hidden'>
       <h1 className="sr-only">Nirvana Nuts - Premium Flavored Makhana & Bulk Whey Protein Supplier India</h1>
 
-      {/* ═══════════════════════════════════════════════
-          SECTION 1: HERO BANNER
-          ═══════════════════════════════════════════════ */}
-      <section className="relative w-full bg-warm-gradient overflow-hidden">
-        {/* Decorative elements */}
-        <div className="absolute top-0 right-0 w-72 h-72 bg-amber-200/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4 pointer-events-none"></div>
-        <div className="absolute bottom-0 left-0 w-96 h-96 bg-orange-100/30 rounded-full blur-3xl translate-y-1/2 -translate-x-1/4 pointer-events-none"></div>
+      <section className="relative w-full lg:h-[calc(100vh-5rem)] xl:h-[calc(120vh-5rem)] overflow-hidden bg-[#FFFCF7]">
+        {slides.map((slide, index) => (
+          <div
+            key={`slide-${index}`}
+            className={`${index === 0 ? "relative" : "absolute inset-0"} lg:absolute lg:inset-0 transition-all duration-1000 ease-in-out flex flex-col lg:block ${index === slider ? "opacity-100 z-20 visible translate-x-0" : "opacity-0 z-0 invisible pointer-events-none lg:translate-x-8 delay-300"}`}
+          >
+            {/* Background Image: Top section on mobile, full inset on desktop */}
+            <div className="relative w-full aspect-[4/3] xs:aspect-[16/10] sm:aspect-video lg:absolute lg:h-auto lg:inset-0">
+              <Image
+                src={slide.image}
+                alt={slide.alt}
+                fill
+                priority={index === 0}
+                className="object-contain object-center lg:object-top"
+              />
+              {/* Left gradient overlay for text legibility (Desktop Only) */}
+              <div className="hidden lg:block absolute inset-0 z-10 bg-gradient-to-r from-black/60 via-black/20 to-transparent pointer-events-none" />
+            </div>
 
-        <div className="relative w-full min-h-[calc(100vh-4rem)] xs:min-h-[calc(100vh-5rem)] lg:min-h-[80vh] xl:min-h-[70vh] 2xl:min-h-[80vh]">
-          {slides.map((slide, index) => (
-            <div
-              key={index}
-              className={`absolute inset-0 transition-all duration-1000 ease-in-out ${index === slider ? "opacity-100 z-10 translate-x-0" : "opacity-0 pointer-events-none translate-x-8"}`}
-            >
-              <div className="w-full max-w-7xl mx-auto px-4 xs:px-5 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-4 py-8 xs:py-10 sm:py-12 lg:py-16 xl:py-12 2xl:py-16 h-full flex flex-col lg:flex-row items-center gap-6 lg:gap-10 xl:gap-16">
-                
-                {/* Left: Content */}
-                <div className="w-full lg:w-1/2 flex flex-col justify-center" data-aos="fade-right">
-                  <span className="inline-flex items-center gap-1.5 text-amber-800 tracking-wider uppercase text-[9px] xs:text-[10px] sm:text-xs px-3 py-1 sm:py-1.5 mb-4 sm:mb-5 rounded-full bg-amber-100/80 font-bold backdrop-blur-xs w-fit border border-amber-200/50">
-                    <Leaf size={12} className="text-amber-600" />
-                    Premium Since 2020
-                  </span>
+            {/* Text Content: Bottom section on mobile, left overlay on desktop */}
+            <div className="relative flex-1 w-full lg:absolute z-20 lg:inset-0 lg:w-[55%] xl:w-[45%] flex flex-col justify-start pt-4 pb-20 xs:pt-6 lg:pt-0 lg:pb-0 lg:justify-center px-4 xs:px-5 sm:px-6 md:px-8 lg:px-8 xl:px-12 2xl:px-4">
+              <div data-aos="fade-right" className="w-full max-w-sm mx-auto sm:max-w-lg lg:max-w-none lg:mx-0">
+                <span className="inline-flex items-center gap-1.5 text-amber-800 lg:text-amber-900 tracking-wider uppercase text-[9px] xs:text-[10px] sm:text-xs px-3 py-1 sm:py-1.5 mb-3 sm:mb-4 rounded-full bg-amber-100/90 lg:bg-amber-100 font-bold backdrop-blur-xs w-fit border border-amber-200/60 lg:border-amber-300 shadow-sm">
+                  <Leaf size={12} className="text-amber-600 lg:text-amber-700" />
+                  Premium Since 2020
+                </span>
 
-                  {/* Desktop heading */}
-                  <div className="hidden lg:block space-y-2 mb-5">
-                    <h2 className="text-2xl xl:text-3xl 2xl:text-4xl tracking-tight leading-tight font-extrabold text-neutral-900">
-                      {slide.heading}
-                    </h2>
-                    <p className="text-lg xl:text-xl 2xl:text-2xl font-semibold tracking-wide text-gradient-amber">
-                      {slide.title}
-                    </p>
-                  </div>
-
-                  {/* Mobile heading + image */}
-                  <div className="lg:hidden block w-full mb-4 md:mb-3">
-                    <h2 className="text-lg xs:text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-neutral-900 leading-tight">
-                      {slide.heading}
-                      <span className="text-xs xs:text-sm sm:text-base tracking-wide font-semibold text-gradient-amber block mt-1.5">
-                        {slide.title}
-                      </span>
-                    </h2> 
-
-                    <div className="relative w-full h-40 xs:h-44 sm:h-48 md:h-56 my-4 animate-float">
-                      <Image
-                        src={slide.image}
-                        alt={slide.alt}
-                        fill
-                        priority={index === 0}
-                        sizes="(max-width: 320px) 280px, (max-width: 375px) 330px, (max-width: 425px) 380px, (max-width: 768px) 700px, 50vw"
-                        className="object-contain object-center drop-shadow-lg"
-                      />
-                    </div>
-                    
-                    <div className='flex justify-center my-3'>
-                      <div className="flex gap-2 z-30">
-                        {slides.map((_, idx) => (
-                          <button
-                            key={idx}
-                            type="button"
-                            onClick={() => setSlider(idx)}
-                            aria-label={`Go to slide ${idx + 1}`}
-                            className={`h-1.5 transition-all duration-500 rounded-full ${idx === slider ? "bg-amber-700 w-7 xs:w-8" : "bg-neutral-300/60 w-2 hover:bg-neutral-400"}`}
-                          />
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  <p className="text-xs xs:text-sm sm:text-base xl:text-lg text-neutral-600 mb-5 2xl:mb-8 sm:mb-7 lg:max-w-xl leading-relaxed">
-                    {slide.description}
+                <div className="hidden lg:block space-y-2 mb-5">
+                  <h2 className="text-[3.5vw] xl:text-[2.5vw] 2xl:text-4xl tracking-tight leading-tight font-extrabold text-white drop-shadow-md whitespace-nowrap">
+                    {slide.heading}
+                  </h2>
+                  <p className="text-base xl:text-xl 2xl:text-2xl font-bold tracking-wide text-amber-200 drop-shadow-md">
+                    {slide.title}
                   </p>
-
-                  <div className="flex flex-wrap items-center gap-3 xs:gap-3.5 sm:gap-4 mb-7 sm:mb-4 2xl:mb-10">
-                    <Link href="/products" className="group bg-amber-800 hover:bg-amber-900 text-xs xs:text-sm font-bold tracking-wider uppercase text-white px-5 py-2.5 xs:px-6 xs:py-3 sm:px-7 sm:py-3.5 rounded-xl transition-all duration-300 shadow-md hover:shadow-xl animate-pulse-glow inline-flex items-center gap-2">
-                      Shop Now
-                      <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
-                    </Link>
-                    <Link href="/contact" className="border-2 border-neutral-300 text-xs xs:text-sm font-bold tracking-wider uppercase text-neutral-800 px-5 py-2.5 xs:px-6 xs:py-3 sm:px-7 sm:py-3.5 rounded-xl transition-all duration-300 hover:bg-neutral-900 hover:text-white hover:border-neutral-900">
-                      Contact Us
-                    </Link>
-                  </div>
-
-                  <hr className="hidden lg:block border-neutral-200/60 mb-6 xl:mt-2 2xl:mb-8" />
-
-                  {/* Stats row */}
-                  <div className="flex gap-6 xs:gap-8 sm:gap-10 md:gap-14">
-                    <div className="text-center">
-                      <p className="text-lg xs:text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-black text-amber-800 tracking-tight">100%</p>
-                      <p className="text-neutral-400 text-[8px] xs:text-[9px] sm:text-[10px] tracking-widest font-bold mt-0.5 uppercase">Organic</p>
-                    </div>
-                    <div className="text-center">
-                      <p className="text-lg xs:text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-black text-amber-800 tracking-tight">70K+</p>
-                      <p className="text-neutral-400 text-[8px] xs:text-[9px] sm:text-[10px] tracking-widest font-bold mt-0.5 uppercase">Happy Clients</p>
-                    </div>
-                    <div className="text-center">
-                      <p className="text-lg xs:text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-black text-amber-800 tracking-tight">20+</p>
-                      <p className="text-neutral-400 text-[8px] xs:text-[9px] sm:text-[10px] tracking-widest font-bold mt-0.5 uppercase">Flavors</p>
-                    </div>
-                  </div>
                 </div>
 
-                {/* Right: Product Image (Desktop only) */}
-                <div className="hidden lg:flex lg:w-1/2 justify-center relative h-[300px] xl:h-[400px] 2xl:h-[480px] animate-float-slow" data-aos="fade-left" data-aos-delay="200">
-                  <Image
-                    src={slide.image}
-                    alt={slide.alt}
-                    fill
-                    sizes="(max-width: 1024px) 45vw, 50vw"
-                    className="object-contain object-center drop-shadow-2xl"
-                  />
+                <div className="lg:hidden block w-full mb-3 md:mb-3">
+                  <h2 className="text-[5.5vw] xs:text-[5vw] sm:text-2xl md:text-3xl font-bold tracking-tight text-neutral-900 leading-tight whitespace-nowrap">
+                    {slide.heading}
+                    <span className="text-xs xs:text-sm sm:text-base tracking-wide font-bold text-amber-800 block mt-1 whitespace-normal">
+                      {slide.title}
+                    </span>
+                  </h2>
+                </div>
+
+                <p className="text-xs xs:text-sm sm:text-base xl:text-lg text-neutral-900 lg:text-neutral-100 font-semibold mb-4 sm:mb-6 2xl:mb-8 lg:max-w-xl leading-relaxed lg:drop-shadow-sm">
+                  {slide.description}
+                </p>
+
+                {/* Feature highlights */}
+                <div className="flex flex-wrap gap-2 mb-3 sm:mb-4">
+                  <span className="inline-flex items-center gap-1 text-[9px] xs:text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-white/70 backdrop-blur-sm border border-amber-200/60 text-amber-800 px-2.5 py-1 rounded-full">
+                    🌿 100% Natural
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[9px] xs:text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-white/70 backdrop-blur-sm border border-amber-200/60 text-amber-800 px-2.5 py-1 rounded-full">
+                    💪 High Protein
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[9px] xs:text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-white/70 backdrop-blur-sm border border-amber-200/60 text-amber-800 px-2.5 py-1 rounded-full">
+                    ✨ Guilt-Free Snacking
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[9px] xs:text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-white/70 backdrop-blur-sm border border-amber-200/60 text-amber-800 px-2.5 py-1 rounded-full">
+                    🔥 Roasted, Not Fried
+                  </span>
+                </div>
+
+                {/* Star rating strip */}
+                <div className="flex items-center gap-2 mb-4 sm:mb-5">
+                  <div className="flex items-center gap-0.5">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} size={13} className="fill-amber-500 text-amber-500" />
+                    ))}
+                  </div>
+                  <span className="text-[10px] xs:text-xs font-bold text-neutral-800">4.9 / 5.0</span>
+                  <span className="text-[10px] xs:text-xs text-neutral-700 font-semibold">• 70,000+ Happy Customers</span>
+                </div>
+
+                <div className="flex flex-col xs:flex-row flex-wrap items-center gap-2.5 xs:gap-3 mb-2 lg:mb-4">
+                  <Link href="/food-ingredients" className="w-full xs:w-auto flex-1 justify-center group bg-amber-800 hover:bg-amber-900 text-xs xs:text-sm font-bold tracking-wider uppercase text-white px-5 py-3 rounded-xl transition-all duration-300 shadow-md hover:shadow-xl inline-flex items-center gap-2">
+                    Shop Now
+                    <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+                  </Link>
+                  <Link href="/contact" className="w-full xs:w-auto flex-1 text-center bg-white border-2 border-neutral-300 text-xs xs:text-sm font-bold tracking-wider uppercase text-neutral-800 px-5 py-2.5 rounded-xl transition-all duration-300 hover:bg-neutral-900 hover:text-white hover:border-neutral-900">
+                    Contact Us
+                  </Link>
                 </div>
               </div>
             </div>
-          ))}
-        </div>
-        
-        {/* Desktop slider dots */}
-        <div className='hidden lg:block'>
-          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2.5 z-30">
-            {slides.map((_, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => setSlider(idx)}
-                aria-label={`Go to slide ${idx + 1}`}
-                className={`h-2 transition-all duration-500 rounded-full ${idx === slider ? "bg-amber-700 w-10 shadow-md" : "bg-neutral-300/50 w-2.5 hover:bg-neutral-400"}`}
-              />
-            ))}
           </div>
+        ))}
+
+        {/* Slider dots */}
+        <div className='absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2.5 z-30'>
+          {slides.map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => setSlider(idx)}
+              aria-label={`Go to slide ${idx + 1}`}
+              className={`h-2 transition-all duration-500 rounded-full ${idx === slider ? "bg-amber-700 w-10 shadow-md" : "bg-neutral-300 w-2.5 hover:bg-neutral-400"}`}
+            />
+          ))}
         </div>
       </section>
 
@@ -390,23 +379,23 @@ const Hero = () => {
                 href={item.link}
                 data-aos="fade-up"
                 data-aos-delay={index * 120}
-                className="group relative card-hover-lift flex flex-col items-center bg-white p-4 xs:p-5 sm:p-6 lg:p-8 rounded-2xl border border-neutral-100 hover:border-amber-200/60 shadow-sm hover:shadow-lg"
+                className="group relative card-hover-lift flex flex-col items-center bg-white p-3 xs:p-4 sm:p-5 lg:p-5 rounded-2xl border border-neutral-100 hover:border-amber-200/60 shadow-sm hover:shadow-lg"
               >
                 {/* Badge */}
-                <span className="absolute top-3 right-3 text-[8px] xs:text-[9px] font-black uppercase tracking-wider bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full border border-amber-200/50">
+                <span className="absolute top-3 right-3 text-[8px] xs:text-[9px] font-black uppercase tracking-wider bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full border border-amber-200/50 z-10">
                   {item.badge}
                 </span>
 
-                <div className="relative w-20 h-20 xs:w-24 xs:h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 xl:w-36 xl:h-36 mb-4 transition-transform duration-500 group-hover:scale-110">
+                <div className="relative w-full h-32 xs:h-36 sm:h-44 lg:h-48 xl:h-52 mb-3 transition-transform duration-500 group-hover:scale-105">
                   <Image
                     src={item.image}
                     alt={item.alt}
                     fill
                     sizes="(max-width: 425px) 45vw, (max-width: 1024px) 22vw, 25vw"
-                    className="object-contain object-center rounded-2xl"
+                    className="object-cover sm:object-contain object-center rounded-xl"
                   />
                 </div>
-                <h3 className={`text-xs xs:text-sm sm:text-base font-bold tracking-wide ${item.color} transition-all`}>
+                <h3 className={`text-xs xs:text-sm sm:text-base font-bold tracking-wide ${item.color} transition-all text-center`}>
                   {item.name}
                 </h3>
                 <span className="mt-2 inline-flex items-center gap-1 text-[10px] xs:text-[11px] sm:text-xs text-neutral-400 font-medium group-hover:text-amber-700 transition-colors">
@@ -434,7 +423,7 @@ const Hero = () => {
           </div>
 
           {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-5 xs:gap-6 lg:gap-8 xl:gap-10">
+            <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-5 xs:gap-6 lg:gap-6 xl:gap-10">
               {[1, 2, 3, 4].map((i) => (
                 <div key={i} className="bg-white rounded-2xl h-[550px] animate-pulse border border-neutral-100">
                   <div className="h-56 bg-neutral-100 rounded-t-2xl"></div>
@@ -448,11 +437,11 @@ const Hero = () => {
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-5 xs:gap-6 lg:gap-8 xl:gap-10">
+            <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-5 xs:gap-6 lg:gap-6 xl:gap-10">
               {Array.isArray(products) && products.filter(Boolean).map((product, index) => (
-                <div 
-                  key={product.docId} 
-                  data-aos="fade-up" 
+                <div
+                  key={product.docId}
+                  data-aos="fade-up"
                   data-aos-delay={index * 100}
                   className="transition-all duration-400 hover:-translate-y-2"
                 >
@@ -463,7 +452,7 @@ const Hero = () => {
           )}
 
           <div className="text-center mt-10 xs:mt-12 sm:mt-14" data-aos="fade-up">
-            <Link href="/products" className="group inline-flex items-center gap-2 bg-neutral-900 hover:bg-amber-800 text-white text-xs xs:text-sm font-bold tracking-wider uppercase px-7 py-3.5 rounded-xl transition-all duration-300 shadow-md hover:shadow-xl">
+            <Link href="/food-ingredients" className="group inline-flex items-center gap-2 bg-neutral-900 hover:bg-amber-800 text-white text-xs xs:text-sm font-bold tracking-wider uppercase px-7 py-3.5 rounded-xl transition-all duration-300 shadow-md hover:shadow-xl">
               View All Products
               <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
@@ -477,7 +466,7 @@ const Hero = () => {
       <section data-aos="fade-up" className="relative bg-gradient-to-br from-[#0B1F17] via-[#11261f] to-[#0D2318] text-stone-100 py-10 xs:py-12 sm:py-14 lg:py-16 xl:py-20 2xl:py-24 px-4 xs:px-5 sm:px-6 md:px-8 lg:px-10 xl:px-12 2xl:px-20 overflow-hidden">
         {/* Decorative glow */}
         <div className="absolute top-1/2 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
-        
+
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 xs:gap-10 lg:gap-14 xl:gap-20 items-center relative z-10">
           <div data-aos="fade-right">
             <span className="inline-flex items-center gap-1.5 text-emerald-400 font-bold uppercase tracking-[0.2em] text-[9px] xs:text-[10px] sm:text-xs mb-3 xs:mb-4 border border-emerald-500/30 px-3 py-1 rounded-full bg-emerald-500/10">
@@ -509,18 +498,18 @@ const Hero = () => {
                 Request Bulk Quote
                 <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
               </Link>
-              <Link href="/products" className="border-2 border-stone-500 hover:border-stone-100 text-stone-200 hover:text-white font-bold px-5 py-3 xs:px-6 xs:py-3.5 sm:px-7 sm:py-4 rounded-xl transition-all duration-300 text-xs xs:text-sm tracking-wider uppercase">
+              <Link href="/food-ingredients" className="border-2 border-stone-500 hover:border-stone-100 text-stone-200 hover:text-white font-bold px-5 py-3 xs:px-6 xs:py-3.5 sm:px-7 sm:py-4 rounded-xl transition-all duration-300 text-xs xs:text-sm tracking-wider uppercase">
                 View All Products
               </Link>
             </div>
           </div>
           <div className="relative h-[220px] xs:h-[260px] sm:h-[300px] lg:h-[380px] xl:h-[440px] w-full flex justify-center animate-float-delay" data-aos="fade-left" data-aos-delay="200">
             <Image
-              src="/whey-protein-05.avif"
+              src={proteinImages[proteinSliderIndex]}
               alt="Bulk whey protein 20kg India high protein powder muscle growth gym supplement Nirvana Nuts"
               fill
               sizes="(max-width: 425px) 90vw, (max-width: 768px) 45vw, 50vw"
-              className="object-contain object-center drop-shadow-2xl"
+              className="object-contain object-center drop-shadow-2xl transition-all duration-500 ease-in-out"
             />
           </div>
         </div>
@@ -593,7 +582,7 @@ const Hero = () => {
           <div data-aos="fade-right">
             <span className="inline-block text-amber-400 font-bold uppercase tracking-[0.2em] text-[9px] xs:text-[10px] sm:text-xs mb-2 xs:mb-3">Our Commitment</span>
             <h2 className="text-xl xs:text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-extrabold tracking-tight leading-tight mb-4 xs:mb-5">
-              The Gold Standard of <span className="italic font-normal text-amber-400">Clean Nutrition</span>
+              The Highest Quality <span className="italic font-normal text-amber-400">Clean Nutrition</span>
             </h2>
             <p className="text-neutral-400 text-xs xs:text-sm sm:text-base leading-relaxed mb-5 sm:mb-7">
               At Nirvana Nuts, we are committed to delivering premium makhana snacks and high-quality bulk whey protein that support modern, health-conscious lifestyles. Our philosophy blends traditional plant-based nutrition with advanced processing standards.
@@ -642,23 +631,26 @@ const Hero = () => {
           </div>
           <div className="space-y-3 xs:space-y-4">
             {faqs.map((faq, index) => (
-              <div 
-                key={index} 
+              <div
+                key={index}
                 data-aos="fade-up"
                 data-aos-delay={index * 60}
-                className={`bg-white rounded-2xl border overflow-hidden transition-all duration-300 ${activeIndex === index ? 'border-amber-200 shadow-md shadow-amber-100/30' : 'border-neutral-200/60 hover:border-neutral-300'}`}
               >
-                <button
-                  type="button"
-                  onClick={() => toggleFAQ(index)}
-                  className="w-full flex justify-between items-center text-left px-5 py-4 xs:px-6 xs:py-5 focus:outline-hidden cursor-pointer"
-                  aria-expanded={activeIndex === index}
+                <div
+                  className={`bg-white rounded-2xl border overflow-hidden transition-all duration-300 ${activeIndices.includes(index) ? 'border-amber-200 shadow-md shadow-amber-100/30' : 'border-neutral-200/60 hover:border-neutral-300'}`}
                 >
-                  <span className="text-sm xs:text-base font-bold text-neutral-900 pr-4">{faq.question}</span>
-                  <span className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 text-sm font-medium ${activeIndex === index ? 'bg-amber-100 text-amber-800 rotate-45' : 'bg-neutral-100 text-neutral-500'}`}>+</span>
-                </button>
-                <div className={`transition-all duration-300 ease-in-out overflow-hidden ${activeIndex === index ? "max-h-[300px] border-t border-neutral-100" : "max-h-0"}`}>
-                  <p className="text-neutral-600 text-xs xs:text-sm sm:text-base p-5 xs:p-6 leading-relaxed bg-amber-50/30">{faq.answer}</p>
+                  <button
+                    type="button"
+                    onClick={() => toggleFAQ(index)}
+                    className="w-full flex justify-between items-center text-left px-5 py-4 xs:px-6 xs:py-5 focus:outline-hidden cursor-pointer"
+                    aria-expanded={activeIndices.includes(index)}
+                  >
+                    <span className="text-sm xs:text-base font-bold text-neutral-900 pr-4">{faq.question}</span>
+                    <span className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 text-sm font-medium ${activeIndices.includes(index) ? 'bg-amber-100 text-amber-800 rotate-45' : 'bg-neutral-100 text-neutral-500'}`}>+</span>
+                  </button>
+                  <div className={`transition-all duration-300 ease-in-out overflow-hidden ${activeIndices.includes(index) ? "max-h-[300px] border-t border-neutral-100" : "max-h-0"}`}>
+                    <p className="text-neutral-600 text-xs xs:text-sm sm:text-base p-5 xs:p-6 leading-relaxed bg-amber-50/30">{faq.answer}</p>
+                  </div>
                 </div>
               </div>
             ))}
@@ -684,13 +676,13 @@ const Hero = () => {
         <div className="relative z-20 py-8 px-4 xs:px-5 sm:px-6 max-w-3xl mx-auto text-center" data-aos="zoom-in">
           <span className="inline-block text-amber-400 font-bold uppercase tracking-[0.2em] text-[10px] xs:text-[11px] sm:text-xs mb-3 xs:mb-4">Get In Touch</span>
           <h2 className="text-xl xs:text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4">
-            Ready to Elevate Your Snacking?
+            Ready for a Healthier Snack?
           </h2>
           <p className="text-neutral-200 text-xs xs:text-sm sm:text-base mt-3 max-w-lg mx-auto leading-relaxed">
             Have questions about our products or bulk requirements? We'd love to hear from you!
           </p>
           <div className="flex flex-wrap justify-center gap-3 xs:gap-4 mt-7 xs:mt-8">
-            <Link href="/products" className="group bg-amber-500 hover:bg-amber-400 text-neutral-950 text-xs xs:text-sm font-bold tracking-wider uppercase px-6 py-3.5 rounded-xl shadow-lg transition-all inline-flex items-center gap-2 hover:scale-105">
+            <Link href="/food-ingredients" className="group bg-amber-500 hover:bg-amber-400 text-neutral-950 text-xs xs:text-sm font-bold tracking-wider uppercase px-6 py-3.5 rounded-xl shadow-lg transition-all inline-flex items-center gap-2 hover:scale-105">
               Shop Now <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </Link>
             <Link href="/contact" className="bg-white/10 backdrop-blur-sm hover:bg-white/20 border border-white/20 text-white text-xs xs:text-sm font-bold tracking-wider uppercase px-6 py-3.5 rounded-xl shadow-sm transition-all hover:scale-105">
@@ -720,13 +712,15 @@ const Hero = () => {
 
                   const offsetWidth = typeof window !== 'undefined'
                     ? (window.innerWidth < 320
-                        ? 240
-                        : window.innerWidth < 375
-                          ? 280
-                          : window.innerWidth < 425
-                            ? 330
-                            : window.innerWidth < 768
-                              ? 380
+                      ? 240
+                      : window.innerWidth < 375
+                        ? 280
+                        : window.innerWidth < 425
+                          ? 330
+                          : window.innerWidth < 768
+                            ? 380
+                            : window.innerWidth < 1024
+                              ? 420
                               : 440)
                     : 440;
 
@@ -791,17 +785,16 @@ const Hero = () => {
                 key={index}
                 onClick={() => setCurrent(index * cardsPerView)}
                 aria-label={`Go to reviews page ${index + 1}`}
-                className={`h-1.5 sm:h-2 rounded-full cursor-pointer transition-all duration-300 ${
-                  current >= index * cardsPerView && current < (index + 1) * cardsPerView 
-                    ? "bg-amber-700 w-5 xs:w-6 sm:w-7 shadow-sm" 
-                    : "bg-neutral-300/60 w-1.5 xs:w-2 hover:bg-neutral-400"
-                }`}
+                className={`h-1.5 sm:h-2 rounded-full cursor-pointer transition-all duration-300 ${current >= index * cardsPerView && current < (index + 1) * cardsPerView
+                  ? "bg-amber-700 w-5 xs:w-6 sm:w-7 shadow-sm"
+                  : "bg-neutral-300/60 w-1.5 xs:w-2 hover:bg-neutral-400"
+                  }`}
               />
             ))}
           </div>
         </div>
       </section>
-      
+
     </div>
   );
 }

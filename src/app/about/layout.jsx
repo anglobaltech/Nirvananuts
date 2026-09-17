@@ -22,7 +22,16 @@ export const metadata = {
     title: "Our Story & Global Standards | Nirvana Nuts",
     description: "Committed to purity, performance, and international safety standards in healthy snacking and fitness nutrition.",
     type: "website",
+    url: "https://www.nirvananuts.com/about",
   },
+  alternates: {
+    canonical: "https://www.nirvananuts.com/about",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Nirvana Nuts | Our Heritage, Vision & Leadership Team",
+    description: "Discover the journey of Nirvana Nuts. From sourcing premium farm fox nuts (Makhana) to supplying bulk whey protein.",
+  }
 };
 
 export default function AboutLayout({ children }) {

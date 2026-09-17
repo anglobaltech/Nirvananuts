@@ -12,11 +12,22 @@ export default function WishlistCard({ product, onRemove }) {
 
   const [quantity, setQuantity] = useState(1);
   
+  // Always resolve image from product name to avoid stale Firestore-cached images
+  const resolveImage = (name) => {
+    if (!name) return product.mainImage || product.image || "/placeholder.png";
+    const n = name.toLowerCase();
+    if (n.includes("plain")) return "/makhana-product-image/plain classic makhana 1st image.webp";
+    if (n.includes("modern")) return "/makhana-product-image/Modern Spicy Makhana 1st image.png";
+    if (n.includes("sweet")) return "/makhana-product-image/Sweet Makhana 1st image.webp";
+    if (n.includes("fusion")) return "/makhana-product-image/Fusion Spicy makhana 1st image.webp";
+    return product.mainImage || product.image || "/placeholder.png";
+  };
+
   const normalizedProduct = {
     ...product,
     docId: product.docId || product.id,
     name: product.name || product.title,
-    mainImage: product.mainImage || product.image || "/placeholder.png",
+    mainImage: resolveImage(product.name || product.title),
     price: Number(product.price || (product.variants?.[0]?.price) || 0),
   };
 

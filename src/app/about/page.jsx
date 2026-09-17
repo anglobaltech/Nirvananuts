@@ -79,7 +79,7 @@ const AboutPage = () => {
             
             <div className="pt-4 flex flex-wrap gap-4">
               <Link
-                href="/products"
+                href="/food-ingredients"
                 className="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-white transition-all duration-200 bg-amber-600 border border-transparent rounded-full hover:bg-amber-700 hover:shadow-[0_0_20px_4px_rgba(245,158,11,0.2)]"
               >
                 Explore Collection

@@ -19,6 +19,22 @@ export const metadata = {
   title: "Nirvana Nuts | Buy Premium Flavored Makhana & Bulk Whey Protein Online",
   description: "Shop premium flavored makhana (Classic Salted, Savory, Sweet Gourmet, Fusion Spicy) and buy 20kg bulk whey protein online in India at the best prices from Nirvana Nuts.",
   keywords: "buy makhana online, flavored fox nuts India, bulk whey protein supplier, healthy snacks, gym supplements India, premium makhana brand",
+  alternates: {
+    canonical: "https://www.nirvananuts.com",
+  },
+  openGraph: {
+    title: "Nirvana Nuts | Buy Premium Flavored Makhana & Bulk Whey Protein Online",
+    description: "Shop premium flavored makhana and buy 20kg bulk whey protein online in India at the best prices from Nirvana Nuts.",
+    url: "https://www.nirvananuts.com",
+    siteName: "Nirvana Nuts",
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nirvana Nuts | Buy Premium Flavored Makhana & Bulk Whey Protein",
+    description: "Shop premium flavored makhana and buy 20kg bulk whey protein online in India.",
+  }
 };
 
 export default function RootLayout({ children }) {
