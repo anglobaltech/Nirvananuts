@@ -20,11 +20,11 @@ export default function ProductCard({ product }) {
   if (product?.name) {
     const nameStr = product.name.toLowerCase();
     if (nameStr.includes("plain")) {
-      displayImage = "/makhana-product-image/1st image.png";
+      displayImage = "/makhana-product-image/plain classic makhana 1st image.webp";
     } else if (nameStr.includes("modern")) {
       displayImage = "/makhana-product-image/Modern Spicy Makhana 1st image.png";
     } else if (nameStr.includes("sweet")) {
-      displayImage = "/makhana-product-image/Sweet Makhana 1st image.png";
+      displayImage = "/makhana-product-image/Sweet Makhana 1st image.webp";
     } else if (nameStr.includes("fusion")) {
       displayImage = "/makhana-product-image/Fusion Spicy makhana 1st image.webp";
     }
