@@ -301,16 +301,12 @@ const AboutPage = () => {
           
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             {/* Gallery */}
-            <div className="grid grid-cols-2 gap-4" data-aos="fade-right">
-              <div className="space-y-4">
-                <div className="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-lg card-hover-lift">
-                  <Image src="/about-image-04.webp" alt="Makhana Preparation" fill className="object-cover hover:scale-110 transition-transform duration-700"/>
-                </div>
+            <div className="grid grid-cols-2 gap-6" data-aos="fade-right">
+              <div className="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-lg card-hover-lift bg-[#FFF7ED]">
+                <Image src="/makhana-product-image/Modern Spicy Makhana 1st image.png" alt="Makhana Preparation" fill className="object-contain hover:scale-110 transition-transform duration-700"/>
               </div>
-              <div className="space-y-4 pt-12">
-                <div className="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-lg card-hover-lift">
-                  <Image src="/product-03.avif" alt="Roasted Makhana" fill className="object-cover hover:scale-110 transition-transform duration-700"/>
-                </div>
+              <div className="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-lg card-hover-lift">
+                <Image src="/vital-wheat-gluten.webp" alt="Roasted Makhana" fill className="object-cover hover:scale-110 transition-transform duration-700"/>
               </div>
             </div>
 

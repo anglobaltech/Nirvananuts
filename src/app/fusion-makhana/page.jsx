@@ -372,7 +372,7 @@ export default function FusionSpicyMakhanaPage() {
                 <div className="flex items-end justify-between gap-4 flex-wrap">
                   <div className="space-y-1">
                     <span className="block text-[10px] uppercase font-bold tracking-wider text-slate-400">
-                      Total Price
+                      price per pack
                     </span>
                     <div className="flex items-baseline gap-2.5">
                       <span className="text-4xl font-black tracking-tight text-slate-900">
