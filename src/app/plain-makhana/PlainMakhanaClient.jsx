@@ -671,7 +671,7 @@ export default function PlainMakhanaPage() {
             <div className="absolute inset-0 rounded-3xl bg-linear-to-tr from-amber-300/40 to-orange-300/40 blur-sm opacity-70 group-hover:opacity-100 transition"></div>
             <div className="relative bg-white/60 backdrop-blur-xl rounded-3xl p-4 shadow-xl">
               <Image
-                src="/makhana-product-image/1st image.png"
+                src="/makhana-product-image/plain classic makhana 1st image.webp"
                 alt="Premium Plain Makhana"
                 width={600}
                 height={500}
