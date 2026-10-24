@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import React, { useEffect, useState, useRef } from 'react'
-import { ArrowRight, Leaf, ShieldCheck, Heart, Dumbbell, Star, Truck, Award, Lock, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, Leaf, ShieldCheck, Heart, Dumbbell, Star, Truck, Award, Lock, ChevronLeft, ChevronRight, CheckCircle2, Zap, Phone, Package, Sparkles } from "lucide-react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import ProductCard from "@/dynamicProductCard/ProductCard"
@@ -11,7 +11,7 @@ import { collection, getDocs } from "firebase/firestore";
 import { toast } from "react-toastify";
 
 
-const slides = [
+/* const slides = [
   {
     heading: "Plain Classic Makhana",
     title: "Healthy Roasted Fox Nuts",
@@ -75,50 +75,50 @@ const dryfruits = [
     color: "text-red-700",
     badge: "Hot",
   },
-];
+]; */
 
 const faqs = [
   {
-    question: "What is Nirvana Nuts Makhana?",
-    answer: "Nirvana Nuts Makhana is a premium quality roasted fox nut snack made from carefully sourced lotus seeds. It is light, crunchy, protein-rich, and available in Classic Salted, Modern Savory, Sweet Gourmet, and Fusion Spicy flavors.",
+    question: "What is Nirvana Nuts Bulk Whey Protein?",
+    answer: "Nirvana Nuts Bulk Whey Protein is a premium quality instantized Whey Protein Concentrate 80% (WPC 80) imported from certified manufacturers in Poland (ENTC) and the USA (Valley Queen). It contains ≥ 80% protein on dry matter, optimal amino acids, and delivers 99.9% cold-water solubility.",
   },
   {
-    question: "Do you offer Bulk Whey Protein (20kg)?",
-    answer: "Yes, we offer high-quality Bulk Whey Protein in 20kg packaging suitable for gyms, supplement brands, and bulk buyers. It contains high protein concentration, excellent mixability, and supports muscle growth and recovery.",
+    question: "Do you offer Bulk Whey Protein in 20kg bags?",
+    answer: "Yes, we specialize in high-grade Bulk Whey Protein packaged in commercial multi-wall 20kg bags, ideal for gym chains, sports nutrition brands, private labelers, and institutional buyers across India.",
   },
   {
-    question: "What are the benefits of makhana?",
-    answer: "Makhana is rich in protein, fiber, and antioxidants. It helps in weight loss, improves heart health, and is a perfect healthy snack."
+    question: "What food ingredients do you supply?",
+    answer: "Beyond WPC 80 Whey Protein, we supply Micellar Casein 85, Pea Protein (80%), Isolated Soy Protein, Creatine Monohydrate, L-Carnitine Base, L-Glutamine, Lactose (200 Mesh), and Vital Wheat Gluten.",
   },
   {
-    question: "Where to buy makhana online in India?",
-    answer: "You can buy premium makhana online in India from Nirvana Nuts with multiple flavors and fast delivery."
+    question: "Where do you ship across India?",
+    answer: "We offer pan-India shipping and direct warehouse freight dispatch to all major industrial hubs, gyms, supplement facilities, and corporate locations.",
   },
   {
-    question: "Is Nirvana Nuts Makhana healthy?",
-    answer: "Absolutely. Makhana is low in calories, rich in protein, fiber, and antioxidants. It is gluten-free and ideal for weight management, heart health, and healthy snacking.",
+    question: "Are your ingredients lab-tested and food-grade certified?",
+    answer: "Yes. Every shipment comes with manufacturer Certificates of Analysis (COA), meeting stringent international food safety, microbiological, and nutritional compliance standards.",
   },
   {
-    question: "How long does delivery take?",
-    answer: "We typically deliver within 3–7 business days across India. Bulk orders may require 5–10 business days depending on quantity and location.",
+    question: "How long does bulk freight delivery take?",
+    answer: "Standard orders typically dispatch within 24–48 hours, with delivery across India in 3–7 business days depending on order volume and destination location.",
   },
   {
-    question: "Are your products natural and safe?",
-    answer: "Yes. All Nirvana Nuts products are made with premium ingredients, hygienically processed, and quality tested to ensure safety and freshness.",
+    question: "What is the minimum order quantity (MOQ)?",
+    answer: "Our standard bulk packaging is in 20kg commercial bags, with flexible wholesale tiers for trial batches up to multi-metric ton shipments.",
   },
 ];
 
 const initialReviews = [
-  { id: 1, name: "Shivam Sharma", location: "Delhi, India", rating: 5, text: "Excellent customer service and top-notch products. Nirvana Nuts has become my go-to brand for healthy snacking." },
-  { id: 2, name: "Soniya Verma", location: "Meerut, India", rating: 4, text: "The Classic Salted Makhana were delicious and fresh. A little more discount on bulk orders would make it perfect." },
-  { id: 3, name: "Sandeep Singh", location: "Ghaziabad, India", rating: 5, text: "Nirvana Nuts is the best! I buy their makhana regularly and the quality is always top-notch — very delicious." },
-  { id: 4, name: "Priya Mehta", location: "Noida, India", rating: 5, text: "Fusion Spicy makhana were fresh and crunchy. Nirvana Nuts never disappoints!" },
-  { id: 5, name: "Arjun Malhotra", location: "Bengaluru, India", rating: 5, text: "The Modern Savory Flavors makhana were perfectly crunchy and fresh. Nirvana Nuts is my trusted brand for healthy office snacks." },
-  { id: 6, name: "Neha Kapoor", location: "Pune, India", rating: 4, text: "I loved the Sweet Gourmet Makhana. Great flavors and guilt-free snacking — will definitely order again!" },
-  { id: 7, name: "Rohit Agarwal", location: "Jaipur, India", rating: 5, text: "Premium makhana with amazing taste and quality. Nirvana Nuts delivers farm-fresh products every single time." },
-  { id: 8, name: "Meera Joshi", location: "Chennai, India", rating: 5, text: "The makhana was light, crunchy, and delicious. Perfect for evening snacks and family get-togethers." },
-  { id: 9, name: "Karan Singh", location: "Hyderabad, India", rating: 4, text: "Fusion Spicy Makhana were fresh and packed with flavor. Nirvana Nuts is reliable for premium quality healthy snacks." },
-  { id: 10, name: "Ananya Desai", location: "Ahmedabad, India", rating: 5, text: "I ordered Classic Salted makhana and they were simply amazing. Healthy, tasty, and delivered on time — highly recommended!" },
+  { id: 1, name: "Shivam Sharma", location: "Delhi, India", rating: 5, text: "Top-tier bulk whey protein supplier. The ENTC WPC 80 dissolved instantly with zero clumping and pristine quality." },
+  { id: 2, name: "Soniya Verma", location: "Meerut, India", rating: 5, text: "We formulate supplements for local gym chains. Nirvana Nuts supplies reliable 20kg bags with complete COA documentation." },
+  { id: 3, name: "Sandeep Singh", location: "Ghaziabad, India", rating: 5, text: "Excellent customer service and prompt freight delivery. The Valley Queen WPC 80 is very high quality and consistent." },
+  { id: 4, name: "Priya Mehta", location: "Noida, India", rating: 5, text: "Nirvana Nuts is our go-to partner for sports nutrition ingredients. Great pricing and genuine imported batches every time." },
+  { id: 5, name: "Arjun Malhotra", location: "Bengaluru, India", rating: 5, text: "The instant mixability and clean taste of their whey protein concentrate exceeded our manufacturing expectations." },
+  { id: 6, name: "Neha Kapoor", location: "Pune, India", rating: 5, text: "Reliable B2B protein supply with quick dispatched 20kg bags. Highly recommended for commercial blenders." },
+  { id: 7, name: "Rohit Agarwal", location: "Jaipur, India", rating: 5, text: "High purity, lab-tested quality, and responsive team. Nirvana Nuts is one of the most reliable wholesale protein partners in India." },
+  { id: 8, name: "Meera Joshi", location: "Chennai, India", rating: 5, text: "Consistent batch quality and authentic certificates. Delivery arrived right on schedule." },
+  { id: 9, name: "Karan Singh", location: "Hyderabad, India", rating: 5, text: "Outstanding protein content and cold water dispersibility. Nirvana Nuts is dependable for bulk orders." },
+  { id: 10, name: "Ananya Desai", location: "Ahmedabad, India", rating: 5, text: "Ordered 20kg commercial WPC 80 bags. Exceptional packaging and purity. Will definitely be placing recurring orders!" },
 ];
 
 const trustBadges = [
@@ -134,9 +134,49 @@ const proteinImages = [
   "/sunpro-whey-protein-concentrate-wpc-80 (1).webp"
 ];
 
+const proteinHeroData = [
+  {
+    id: "entc",
+    name: "Whey Protein Concentrate 80 Instant",
+    origin: "Poland (ENTC Dairy Solutions)",
+    protein: "≥ 80.18%",
+    solubility: "99.90%",
+    packaging: "20 Kg Bag",
+    image: "/entc-protein.jpeg",
+    badge: "Top Choice for Blenders",
+    tagline: "Ultra-filtered instantized whey protein for superior dissolution & clean profile.",
+    path: "/food-ingredients/whey-protein/whey-protein-concentrate-80-instant-entc"
+  },
+  {
+    id: "valley-queen",
+    name: "Valley Queen WPC 80 Instant",
+    origin: "USA (Valley Queen)",
+    protein: "≥ 80.00%",
+    solubility: "Instantized",
+    packaging: "20 Kg Bag",
+    image: "/valley-queen-protein.jpeg",
+    badge: "USA Import",
+    tagline: "Consistent American batch quality meeting global microbiological standards.",
+    path: "/food-ingredients/whey-protein/whey-protein-concentrate-80-instant-valley-queen"
+  },
+  {
+    id: "sunpro",
+    name: "Sunpro Instant WPC 80 Concentrate",
+    origin: "Global Certified Supply",
+    protein: "High Bioavailability",
+    solubility: "Rapid Dispersion",
+    packaging: "20 Kg Pack",
+    image: "/sunpro-whey-protein-concentrate-wpc-80 (1).webp",
+    badge: "Fast Absorption",
+    tagline: "Formulated for sports nutrition, high BCAAs, and quick digestive absorption.",
+    path: "/food-ingredients/whey-protein/sunpro-instant-protein-concentrate-instant-wpc-80"
+  }
+];
+
 
 const Hero = () => {
   const [proteinSliderIndex, setProteinSliderIndex] = useState(0);
+  const [activeProteinTab, setActiveProteinTab] = useState(0);
   const [slider, setSlider] = useState(0);
   const sliderDirection = useRef(1);
   const [activeIndices, setActiveIndices] = useState([]);
@@ -162,6 +202,13 @@ const Hero = () => {
     return () => clearInterval(timer);
   }, []);
 
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveProteinTab((prev) => (prev + 1) % proteinHeroData.length);
+    }, 6000);
+    return () => clearInterval(timer);
+  }, []);
+
 
   useEffect(() => {
     const fetchProducts = async () => {
@@ -183,7 +230,7 @@ const Hero = () => {
     fetchProducts();
   }, []);
 
-  useEffect(() => {
+  /* useEffect(() => {
     const timer = setInterval(() => {
       setSlider((prev) => {
         if (prev === slides.length - 1) {
@@ -195,7 +242,7 @@ const Hero = () => {
       });
     }, 5000);
     return () => clearInterval(timer);
-  }, []);
+  }, []); */
 
   const toggleFAQ = (index) => {
     setActiveIndices((prev) =>
@@ -230,15 +277,18 @@ const Hero = () => {
 
   return (
     <div className='min-h-screen w-full bg-[#FFFCF7] text-neutral-800 antialiased mt-16 xs:mt-20 overflow-hidden'>
-      <h1 className="sr-only">Nirvana Nuts - Premium Flavored Makhana & Bulk Whey Protein Supplier India</h1>
+      <h1 className="sr-only">Nirvana Nuts - Bulk Whey Protein & Performance Food Ingredients Supplier India</h1>
 
+      {/* ═══════════════════════════════════════════════
+          ORIGINAL FIRST SECTION (COMMENTED OUT)
+          ═══════════════════════════════════════════════ */}
+      {/*
       <section className="relative w-full lg:h-[calc(100vh-5rem)] xl:h-[calc(120vh-5rem)] overflow-hidden bg-[#FFFCF7]">
         {slides.map((slide, index) => (
           <div
             key={`slide-${index}`}
             className={`${index === 0 ? "relative" : "absolute inset-0"} lg:absolute lg:inset-0 transition-all duration-1000 ease-in-out flex flex-col lg:block ${index === slider ? "opacity-100 z-20 visible translate-x-0" : "opacity-0 z-0 invisible pointer-events-none lg:translate-x-8 delay-300"}`}
           >
-            {/* Background Image: Top section on mobile, full inset on desktop */}
             <div className="relative w-full aspect-[4/3] xs:aspect-[16/10] sm:aspect-video lg:absolute lg:h-auto lg:inset-0">
               <Image
                 src={slide.image}
@@ -247,11 +297,9 @@ const Hero = () => {
                 priority={index === 0}
                 className="object-contain object-center lg:object-top"
               />
-              {/* Left gradient overlay for text legibility (Desktop Only) */}
               <div className="hidden lg:block absolute inset-0 z-10 bg-gradient-to-r from-black/60 via-black/20 to-transparent pointer-events-none" />
             </div>
 
-            {/* Text Content: Bottom section on mobile, left overlay on desktop */}
             <div className="relative flex-1 w-full lg:absolute z-20 lg:inset-0 lg:w-[55%] xl:w-[45%] flex flex-col justify-start pt-4 pb-20 xs:pt-6 lg:pt-0 lg:pb-0 lg:justify-center px-4 xs:px-5 sm:px-6 md:px-8 lg:px-8 xl:px-12 2xl:px-4">
               <div data-aos="fade-right" className="w-full max-w-sm mx-auto sm:max-w-lg lg:max-w-none lg:mx-0">
                 <span className="inline-flex items-center gap-1.5 text-amber-800 lg:text-amber-900 tracking-wider uppercase text-[9px] xs:text-[10px] sm:text-xs px-3 py-1 sm:py-1.5 mb-3 sm:mb-4 rounded-full bg-amber-100/90 lg:bg-amber-100 font-bold backdrop-blur-xs w-fit border border-amber-200/60 lg:border-amber-300 shadow-sm">
@@ -281,7 +329,6 @@ const Hero = () => {
                   {slide.description}
                 </p>
 
-                {/* Feature highlights */}
                 <div className="flex flex-wrap gap-2 mb-3 sm:mb-4">
                   <span className="inline-flex items-center gap-1 text-[9px] xs:text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-white/70 backdrop-blur-sm border border-amber-200/60 text-amber-800 px-2.5 py-1 rounded-full">
                     🌿 100% Natural
@@ -297,7 +344,6 @@ const Hero = () => {
                   </span>
                 </div>
 
-                {/* Star rating strip */}
                 <div className="flex items-center gap-2 mb-4 sm:mb-5">
                   <div className="flex items-center gap-0.5">
                     {[...Array(5)].map((_, i) => (
@@ -322,7 +368,6 @@ const Hero = () => {
           </div>
         ))}
 
-        {/* Slider dots */}
         <div className='absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2.5 z-30'>
           {slides.map((_, idx) => (
             <button
@@ -333,6 +378,225 @@ const Hero = () => {
               className={`h-2 transition-all duration-500 rounded-full ${idx === slider ? "bg-amber-700 w-10 shadow-md" : "bg-neutral-300 w-2.5 hover:bg-neutral-400"}`}
             />
           ))}
+        </div>
+      </section>
+      */}
+
+      {/* ═══════════════════════════════════════════════
+          NEW PROTEIN HERO SECTION
+          ═══════════════════════════════════════════════ */}
+      <section className="relative w-full bg-gradient-to-br from-[#061711] via-[#0b2119] to-[#04100c] text-white pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-20 xl:pt-20 xl:pb-24 px-4 xs:px-5 sm:px-6 md:px-8 lg:px-12 xl:px-16 overflow-hidden">
+        {/* Ambient lighting glows */}
+        <div className="absolute -top-24 right-10 w-96 h-96 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 -left-20 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
+            
+            {/* Left Column: Heading, Value Props, CTAs */}
+            <div className="lg:col-span-7 flex flex-col justify-center" data-aos="fade-right">
+              
+              {/* Badge */}
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs sm:text-sm font-semibold tracking-wide w-fit mb-5 backdrop-blur-sm">
+                <Dumbbell size={15} className="text-emerald-400" />
+                <span>Commercial Bulk Supply & Food Ingredients</span>
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              </div>
+
+              {/* Title */}
+              <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl xl:text-5xl font-black tracking-tight leading-[1.12] text-white mb-4">
+                India&apos;s Trusted Source for <br className="hidden sm:inline" />
+                <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 bg-clip-text text-transparent">
+                  Bulk Whey Protein 20kg
+                </span>
+              </h1>
+
+              {/* Description */}
+              <p className="text-stone-300 text-sm xs:text-base sm:text-lg leading-relaxed max-w-2xl mb-6">
+                Direct wholesale importer of certified <strong className="text-white">Whey Protein Concentrate 80% (WPC 80)</strong> in sealed 20kg commercial packaging, Micellar Casein, and raw functional ingredients for gym chains, sports nutrition brands, and health food manufacturers across India.
+              </p>
+
+              {/* Key Highlights Grid */}
+              <div className="grid grid-cols-2 sm:grid-cols-2 gap-2.5 sm:gap-3 mb-7 max-w-xl">
+                <div className="flex items-center gap-2.5 bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 backdrop-blur-sm">
+                  <div className="w-7 h-7 rounded-lg bg-emerald-500/20 flex items-center justify-center shrink-0">
+                    <Zap size={15} className="text-emerald-400" />
+                  </div>
+                  <div className="text-left">
+                    <p className="text-xs sm:text-sm font-bold text-white leading-tight">≥ 80% Pure Protein</p>
+                    <p className="text-[10px] sm:text-xs text-stone-400">High Biological Value</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2.5 bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 backdrop-blur-sm">
+                  <div className="w-7 h-7 rounded-lg bg-emerald-500/20 flex items-center justify-center shrink-0">
+                    <Sparkles size={15} className="text-emerald-400" />
+                  </div>
+                  <div className="text-left">
+                    <p className="text-xs sm:text-sm font-bold text-white leading-tight">99.9% Instant Solubility</p>
+                    <p className="text-[10px] sm:text-xs text-stone-400">Cold-water soluble</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2.5 bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 backdrop-blur-sm">
+                  <div className="w-7 h-7 rounded-lg bg-emerald-500/20 flex items-center justify-center shrink-0">
+                    <Package size={15} className="text-emerald-400" />
+                  </div>
+                  <div className="text-left">
+                    <p className="text-xs sm:text-sm font-bold text-white leading-tight">20 Kg Commercial Bags</p>
+                    <p className="text-[10px] sm:text-xs text-stone-400">Factory sealed bags</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2.5 bg-white/5 border border-white/10 rounded-xl px-3 py-2.5 backdrop-blur-sm">
+                  <div className="w-7 h-7 rounded-lg bg-emerald-500/20 flex items-center justify-center shrink-0">
+                    <ShieldCheck size={15} className="text-emerald-400" />
+                  </div>
+                  <div className="text-left">
+                    <p className="text-xs sm:text-sm font-bold text-white leading-tight">Poland & USA Origins</p>
+                    <p className="text-[10px] sm:text-xs text-stone-400">Lab certified & compliant</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* CTAs */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-6">
+                <a
+                  href="https://wa.me/917782069184"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center justify-center gap-2 bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-neutral-950 font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-500/25 hover:shadow-emerald-500/40 transition-all duration-300 text-xs sm:text-sm uppercase tracking-wider"
+                >
+                  <Phone size={16} />
+                  Request 20kg Bulk Quote
+                  <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                </a>
+
+                <Link
+                  href="/food-ingredients"
+                  className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/20 hover:border-white/40 text-white font-bold px-6 py-3.5 rounded-xl transition-all duration-300 text-xs sm:text-sm uppercase tracking-wider backdrop-blur-sm"
+                >
+                  Explore All Ingredients
+                </Link>
+              </div>
+
+              {/* Fast logistics note */}
+              <div className="flex items-center gap-2 text-xs sm:text-sm text-stone-400">
+                <span className="text-emerald-400 font-bold">✔</span>
+                <span>Direct Warehouse Dispatch Across All India • Ready Stock Available</span>
+              </div>
+            </div>
+
+            {/* Right Column: Interactive Protein Card Showcase */}
+            <div className="lg:col-span-5" data-aos="fade-left" data-aos-delay="200">
+              <div className="relative bg-gradient-to-b from-stone-900/90 to-stone-950/90 border border-emerald-500/30 rounded-3xl p-5 sm:p-6 shadow-2xl backdrop-blur-md">
+                
+                {/* Selector Tabs */}
+                <div className="flex gap-1.5 p-1 bg-stone-950/80 rounded-2xl border border-white/10 mb-5">
+                  {proteinHeroData.map((item, idx) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setActiveProteinTab(idx)}
+                      className={`flex-1 py-2 px-1 text-[11px] sm:text-xs font-bold rounded-xl transition-all duration-300 text-center cursor-pointer ${
+                        activeProteinTab === idx
+                          ? "bg-emerald-500 text-neutral-950 shadow-md font-extrabold"
+                          : "text-stone-400 hover:text-white hover:bg-white/5"
+                      }`}
+                    >
+                      {idx === 0 ? "ENTC (Poland)" : idx === 1 ? "Valley Queen" : "Sunpro Instant"}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Active Product Details */}
+                {(() => {
+                  const currentProduct = proteinHeroData[activeProteinTab];
+                  return (
+                    <div>
+                      {/* Badge & Origin */}
+                      <div className="flex items-center justify-between gap-2 mb-3">
+                        <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 px-2.5 py-1 rounded-full border border-emerald-500/30">
+                          {currentProduct.badge}
+                        </span>
+                        <span className="text-[11px] sm:text-xs text-stone-400 font-medium">
+                          {currentProduct.origin}
+                        </span>
+                      </div>
+
+                      {/* Product Image */}
+                      <div className="relative w-full h-52 sm:h-64 my-3 flex items-center justify-center">
+                        <div className="absolute inset-0 bg-emerald-500/10 rounded-2xl blur-xl" />
+                        <Image
+                          src={currentProduct.image}
+                          alt={currentProduct.name}
+                          fill
+                          sizes="(max-width: 1024px) 80vw, 35vw"
+                          className="object-contain object-center drop-shadow-2xl transition-all duration-500"
+                        />
+                      </div>
+
+                      {/* Product Name */}
+                      <h3 className="text-lg sm:text-xl font-bold text-white mb-1">
+                        {currentProduct.name}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-stone-300 leading-relaxed mb-4">
+                        {currentProduct.tagline}
+                      </p>
+
+                      {/* Specs Mini Table */}
+                      <div className="grid grid-cols-3 gap-2 bg-white/5 rounded-xl p-2.5 border border-white/10 text-center mb-4">
+                        <div>
+                          <p className="text-[10px] text-stone-400 font-medium uppercase tracking-wider">Protein</p>
+                          <p className="text-xs sm:text-sm font-bold text-emerald-400">{currentProduct.protein}</p>
+                        </div>
+                        <div className="border-x border-white/10">
+                          <p className="text-[10px] text-stone-400 font-medium uppercase tracking-wider">Solubility</p>
+                          <p className="text-xs sm:text-sm font-bold text-white">{currentProduct.solubility}</p>
+                        </div>
+                        <div>
+                          <p className="text-[10px] text-stone-400 font-medium uppercase tracking-wider">Pack</p>
+                          <p className="text-xs sm:text-sm font-bold text-amber-300">{currentProduct.packaging}</p>
+                        </div>
+                      </div>
+
+                      {/* Specification Link */}
+                      <Link
+                        href={currentProduct.path}
+                        className="group w-full py-2.5 px-4 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 hover:border-emerald-500/50 rounded-xl text-emerald-300 font-semibold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all duration-300"
+                      >
+                        <span>View Technical Specs & Analysis</span>
+                        <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+                      </Link>
+                    </div>
+                  );
+                })()}
+
+              </div>
+            </div>
+
+          </div>
+
+          {/* Bottom KPI strip */}
+          <div className="mt-12 pt-8 border-t border-emerald-950/80 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center">
+            <div>
+              <p className="text-xl sm:text-2xl lg:text-3xl font-black text-emerald-400">≥ 80.18%</p>
+              <p className="text-xs sm:text-sm text-stone-400 mt-0.5">Dry Matter Protein</p>
+            </div>
+            <div>
+              <p className="text-xl sm:text-2xl lg:text-3xl font-black text-amber-300">20 Kg</p>
+              <p className="text-xs sm:text-sm text-stone-400 mt-0.5">Commercial Bag Size</p>
+            </div>
+            <div>
+              <p className="text-xl sm:text-2xl lg:text-3xl font-black text-emerald-400">99.90%</p>
+              <p className="text-xs sm:text-sm text-stone-400 mt-0.5">Instant Solubility</p>
+            </div>
+            <div>
+              <p className="text-xl sm:text-2xl lg:text-3xl font-black text-white">100%</p>
+              <p className="text-xs sm:text-sm text-stone-400 mt-0.5">Imported & Lab Certified</p>
+            </div>
+          </div>
+
         </div>
       </section>
 
@@ -358,9 +622,9 @@ const Hero = () => {
       </section>
 
       {/* ═══════════════════════════════════════════════
-          SECTION 2: SHOP BY CATEGORY
+          SECTION 2: SHOP BY CATEGORY (COMMENTED OUT)
           ═══════════════════════════════════════════════ */}
-      <section data-aos="fade-up" className="bg-[#FFFCF7] py-10 xs:py-12 sm:py-14 lg:py-16 xl:py-20 2xl:py-24">
+      {/* <section data-aos="fade-up" className="bg-[#FFFCF7] py-10 xs:py-12 sm:py-14 lg:py-16 xl:py-20 2xl:py-24">
         <div className="max-w-7xl mx-auto px-4 xs:px-5 sm:px-6">
           <div className="text-center mb-8 xs:mb-10 sm:mb-12">
             <span className="inline-block text-amber-700 font-bold uppercase tracking-[0.2em] text-[10px] xs:text-[11px] sm:text-xs mb-2 xs:mb-3">Our Collection</span>
@@ -381,7 +645,6 @@ const Hero = () => {
                 data-aos-delay={index * 120}
                 className="group relative card-hover-lift flex flex-col items-center bg-white p-3 xs:p-4 sm:p-5 lg:p-5 rounded-2xl border border-neutral-100 hover:border-amber-200/60 shadow-sm hover:shadow-lg"
               >
-                {/* Badge */}
                 <span className="absolute top-3 right-3 text-[8px] xs:text-[9px] font-black uppercase tracking-wider bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full border border-amber-200/50 z-10">
                   {item.badge}
                 </span>
@@ -405,12 +668,12 @@ const Hero = () => {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* ═══════════════════════════════════════════════
-          SECTION 3: FEATURED PRODUCTS
+          SECTION 3: FEATURED PRODUCTS (COMMENTED OUT)
           ═══════════════════════════════════════════════ */}
-      <section data-aos="fade-up" className="py-10 xs:py-12 sm:py-14 lg:py-16 xl:py-20 2xl:py-24 px-4 xs:px-5 sm:px-6 bg-gradient-to-b from-[#FFFCF7] via-white to-[#FFFCF7]">
+      {/* <section data-aos="fade-up" className="py-10 xs:py-12 sm:py-14 lg:py-16 xl:py-20 2xl:py-24 px-4 xs:px-5 sm:px-6 bg-gradient-to-b from-[#FFFCF7] via-white to-[#FFFCF7]">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-8 xs:mb-10 sm:mb-12">
             <span className="inline-block text-amber-700 font-bold uppercase tracking-[0.2em] text-[10px] xs:text-[11px] sm:text-xs mb-2 xs:mb-3">Handpicked For You</span>
@@ -458,7 +721,7 @@ const Hero = () => {
             </Link>
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* ═══════════════════════════════════════════════
           SECTION 4: WHEY PROTEIN PROMO
@@ -524,7 +787,7 @@ const Hero = () => {
             <div className="rounded-3xl overflow-hidden shadow-lg h-full w-full relative border border-neutral-100">
               <Image
                 src="/product-welcome.avif"
-                alt="Premium makhana fox nuts healthy snacks India natural roasted Nirvana Nuts"
+                alt="Nirvana Nuts quality nutrition products"
                 fill
                 sizes="(max-width: 1024px) 95vw, 50vw"
                 className="object-fill object-center"
@@ -545,13 +808,13 @@ const Hero = () => {
             </h2>
             <div className="w-16 xs:w-20 h-1 bg-gradient-to-r from-amber-400 to-amber-600 my-4 xs:my-5 sm:my-6 rounded-full"></div>
             <p className="text-neutral-600 leading-relaxed text-xs xs:text-sm sm:text-base mb-5 sm:mb-7">
-              Nirvana Nuts was built on a simple belief — healthy snacking and performance nutrition should never compromise on quality. Rooted in India's rich tradition of makhana and plant-based superfoods, we craft carefully roasted, protein-rich snacks for modern lifestyles.
+              Nirvana Nuts was built on a simple belief — performance nutrition and functional food ingredients should never compromise on quality. Sourcing directly from certified global processors, we supply pure, lab-tested whey protein and raw ingredients for modern fitness brands.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 xs:gap-5 text-xs xs:text-sm sm:text-base mb-6">
               <div className="bg-amber-50/60 rounded-xl p-3 xs:p-4 border border-amber-100/50" data-aos="fade-up" data-aos-delay="100">
-                <h3 className="font-bold text-neutral-900 mb-1">Ethical Makhana Sourcing</h3>
-                <p className="text-neutral-500 text-[10px] xs:text-[11px] sm:text-xs leading-relaxed">Our makhana is sourced directly from trusted farmers to ensure premium quality, freshness, and sustainability.</p>
+                <h3 className="font-bold text-neutral-900 mb-1">Direct Global Imports</h3>
+                <p className="text-neutral-500 text-[10px] xs:text-[11px] sm:text-xs leading-relaxed">Direct imports from certified dairy manufacturers in Poland and USA to ensure absolute purity and consistency.</p>
               </div>
               <div className="bg-amber-50/60 rounded-xl p-3 xs:p-4 border border-amber-100/50" data-aos="fade-up" data-aos-delay="200">
                 <h3 className="font-bold text-neutral-900 mb-1">20kg Bulk Protein Supply</h3>
@@ -585,7 +848,7 @@ const Hero = () => {
               The Highest Quality <span className="italic font-normal text-amber-400">Clean Nutrition</span>
             </h2>
             <p className="text-neutral-400 text-xs xs:text-sm sm:text-base leading-relaxed mb-5 sm:mb-7">
-              At Nirvana Nuts, we are committed to delivering premium makhana snacks and high-quality bulk whey protein that support modern, health-conscious lifestyles. Our philosophy blends traditional plant-based nutrition with advanced processing standards.
+              At Nirvana Nuts, we are committed to delivering high-quality bulk whey protein and certified functional food ingredients that support modern health and athletic performance.
             </p>
             <div className="flex gap-8 xs:gap-10 sm:gap-14 mt-4">
               <div>
@@ -601,7 +864,7 @@ const Hero = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 xs:gap-4 sm:gap-5" data-aos="fade-left" data-aos-delay="200">
             {[
-              { icon: Leaf, title: "Premium Makhana", desc: "We source fox nuts directly from trusted farmers to ensure superior quality, freshness, and authentic nutrition." },
+              { icon: Award, title: "WPC 80 Instant", desc: "Premium instantized whey protein concentrate with 99.9% solubility and optimal biological value." },
               { icon: Dumbbell, title: "20kg Bulk Protein", desc: "High-quality whey protein available in 20kg bulk packaging, ideal for gyms, supplement brands, and fitness entities." },
               { icon: Heart, title: "Quality & Trust", desc: "Every batch undergoes strict quality checks to ensure purity, consistency, and nutritional accuracy." },
               { icon: ShieldCheck, title: "No Harmful Additives", desc: "No artificial preservatives, no unnecessary fillers — just clean, performance-driven nutrition." },
@@ -665,7 +928,7 @@ const Hero = () => {
         <div className='absolute inset-0 z-0 w-full h-full'>
           <Image
             src="/image-slider-07.avif"
-            alt="Healthy makhana fox nuts background India Nirvana Nuts"
+            alt="Nirvana Nuts bulk whey protein background"
             fill
             sizes="100vw"
             className='object-cover object-center'
@@ -676,10 +939,10 @@ const Hero = () => {
         <div className="relative z-20 py-8 px-4 xs:px-5 sm:px-6 max-w-3xl mx-auto text-center" data-aos="zoom-in">
           <span className="inline-block text-amber-400 font-bold uppercase tracking-[0.2em] text-[10px] xs:text-[11px] sm:text-xs mb-3 xs:mb-4">Get In Touch</span>
           <h2 className="text-xl xs:text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4">
-            Ready for a Healthier Snack?
+            Ready to Power Your Nutrition Brand?
           </h2>
           <p className="text-neutral-200 text-xs xs:text-sm sm:text-base mt-3 max-w-lg mx-auto leading-relaxed">
-            Have questions about our products or bulk requirements? We'd love to hear from you!
+            Have questions about our bulk 20kg whey protein or food ingredients? We'd love to hear from you!
           </p>
           <div className="flex flex-wrap justify-center gap-3 xs:gap-4 mt-7 xs:mt-8">
             <Link href="/food-ingredients" className="group bg-amber-500 hover:bg-amber-400 text-neutral-950 text-xs xs:text-sm font-bold tracking-wider uppercase px-6 py-3.5 rounded-xl shadow-lg transition-all inline-flex items-center gap-2 hover:scale-105">

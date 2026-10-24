@@ -6,7 +6,7 @@ import React, { useEffect } from 'react';
 import AOS from "aos";
 import "aos/dist/aos.css";
 
-const makhanaProcess = [
+/* const makhanaProcess = [
   {
     title: "1. Raw Material Sourcing",
     description: "Finest Makhana (fox nuts) handpicked at peak freshness from trusted farms. Checked for size, color, and moisture.",
@@ -39,7 +39,7 @@ const makhanaProcess = [
     title: "8. Packaging & Dispatch",
     description: "Packed in high-barrier pouches and bulk bags to protect against moisture and oxygen.",
   },
-];
+]; */
 
 const AboutPage = () => {
   useEffect(() => {
@@ -74,7 +74,7 @@ const AboutPage = () => {
             </h1>
             
             <p className="text-lg md:text-xl text-gray-600 leading-relaxed max-w-xl">
-              From premium gourmet Makhana to high-performance Bulk Whey Protein. Nirvana Nuts delivers clean, responsibly sourced nutrition for modern living.
+              High-performance Bulk Whey Protein and certified nutritional food ingredients. Nirvana Nuts delivers clean, responsibly sourced nutrition for modern living.
             </p>
             
             <div className="pt-4 flex flex-wrap gap-4">
@@ -139,7 +139,7 @@ const AboutPage = () => {
                  <div className="absolute bottom-0 left-0 p-8">
                     <span className="inline-block px-3 py-1 bg-amber-500/20 text-amber-300 backdrop-blur-md rounded-full text-sm font-semibold mb-3">Leadership</span>
                     <h3 className="text-3xl font-bold text-white mb-2">Nirvana Nuts Leadership</h3>
-                    <p className="text-gray-200">Guiding the journey from farm-sourced fox nuts to global nutritional excellence.</p>
+                    <p className="text-gray-200">Guiding the journey to global nutritional excellence and reliable bulk protein supply.</p>
                  </div>
               </div>
 
@@ -148,7 +148,7 @@ const AboutPage = () => {
                  <div className="w-12 h-12 bg-amber-100 rounded-2xl flex items-center justify-center mb-6 text-2xl">👁️</div>
                  <h3 className="text-2xl font-bold text-gray-900 mb-4">Our Vision</h3>
                  <p className="text-gray-700 leading-relaxed">
-                   To become a trusted global brand in healthy snacking and performance nutrition by delivering premium quality makhana and bulk whey protein to modern consumers, gyms, and distributors.
+                   To become a trusted global brand in performance nutrition by delivering high-grade bulk whey protein and certified functional ingredients to modern consumers, gyms, and distributors.
                  </p>
               </div>
 
@@ -160,8 +160,8 @@ const AboutPage = () => {
                  </div>
                  <div className="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-4 w-full">
                     {[
-                      "Premium farm-sourced makhana",
-                      "High-quality 20kg bulk whey protein",
+                      "Certified WPC 80 bulk whey protein",
+                      "High-purity functional food ingredients",
                       "Reliable B2B & distributor supply",
                       "Transparent quality testing"
                     ].map((item, i) => (
@@ -235,8 +235,8 @@ const AboutPage = () => {
         </div>
       </section>
 
-      {/* SECTION 4: THE PROCESS TIMELINE */}
-      <section className="py-24 px-6 lg:px-12 bg-white dot-pattern relative">
+      {/* SECTION 4: THE PROCESS TIMELINE (COMMENTED OUT) */}
+      {/* <section className="py-24 px-6 lg:px-12 bg-white dot-pattern relative">
         <div className="absolute inset-0 bg-white/80"></div>
         <div className="relative z-10 max-w-7xl mx-auto">
           <div className="text-center mb-16" data-aos="fade-up">
@@ -261,10 +261,10 @@ const AboutPage = () => {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
-      {/* SECTION 5: HEALTH BENEFITS (DYNAMIC CARDS) */}
-      <section className="py-24 px-6 lg:px-12 bg-warm-gradient-subtle">
+      {/* SECTION 5: HEALTH BENEFITS (DYNAMIC CARDS) (COMMENTED OUT) */}
+      {/* <section className="py-24 px-6 lg:px-12 bg-warm-gradient-subtle">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col md:flex-row justify-between items-end mb-12" data-aos="fade-right">
              <div className="max-w-2xl">
@@ -293,7 +293,7 @@ const AboutPage = () => {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* SECTION 6: PREMIUM CTA & GALLERY */}
       <section className="py-24 px-6 lg:px-12 bg-white">
@@ -303,10 +303,10 @@ const AboutPage = () => {
             {/* Gallery */}
             <div className="grid grid-cols-2 gap-6" data-aos="fade-right">
               <div className="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-lg card-hover-lift bg-[#FFF7ED]">
-                <Image src="/makhana-product-image/Modern Spicy Makhana 1st image.png" alt="Makhana Preparation" fill className="object-contain hover:scale-110 transition-transform duration-700"/>
+                <Image src="/entc-protein.jpeg" alt="Pure Whey Protein Concentrate" fill className="object-contain hover:scale-110 transition-transform duration-700"/>
               </div>
               <div className="relative rounded-3xl overflow-hidden aspect-[4/5] shadow-lg card-hover-lift">
-                <Image src="/vital-wheat-gluten.webp" alt="Roasted Makhana" fill className="object-cover hover:scale-110 transition-transform duration-700"/>
+                <Image src="/vital-wheat-gluten.webp" alt="Vital Wheat Gluten" fill className="object-cover hover:scale-110 transition-transform duration-700"/>
               </div>
             </div>
 

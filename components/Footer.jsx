@@ -51,7 +51,7 @@ const Footer = () => {
         <div>
           <h3 className="text-lg font-bold tracking-wide text-white uppercase mb-4">Our Products</h3>
           <ul className="space-y-2.5 text-sm text-gray-400">
-            <li>
+            {/* <li>
               <Link href="/plain-makhana" className="hover:text-amber-500 transition-colors duration-200 block py-0.5">Classic Salted Makhana</Link>
             </li>
             <li>
@@ -62,7 +62,7 @@ const Footer = () => {
             </li>
             <li>
               <Link href="/fusion-makhana" className="hover:text-amber-500 transition-colors duration-200 block py-0.5">Fusion Spicy Makhana</Link>
-            </li>
+            </li> */}
             <li>
               <Link href="/food-ingredients" className="hover:text-amber-500 transition-colors duration-200 block py-0.5">Whey Protein</Link>
             </li>

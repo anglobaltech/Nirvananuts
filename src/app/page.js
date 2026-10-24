@@ -1,8 +1,8 @@
 import Hero from "../../components/Hero";
 
 export const metadata={
-  title:"Buy Premium Makhana & Whey Protein Online | Nirvana Nuts",
-  description:"Buy premium makhana, fox nuts & whey protein online in India. Healthy protein-rich snacks from Nirvana Nuts."
+  title:"Buy Bulk Whey Protein 20kg & Nutrition Ingredients | Nirvana Nuts",
+  description:"Buy imported bulk whey protein 20kg and certified food ingredients online in India from Nirvana Nuts."
 }
 
 export default function Home() {

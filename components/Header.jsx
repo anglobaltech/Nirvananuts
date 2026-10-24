@@ -128,7 +128,7 @@ const Header = () => {
     };
   }, []);
 
-  const news = [
+  /* const news = [
     "🔥 Plain Makhana Available",
     "✨ Shop Smart, Eat Healthy",
     "🔥 Modern Savory Flavors Makhana Available",
@@ -137,11 +137,11 @@ const Header = () => {
     "🍚 Premium Makhana Available",
     "🔥 Fusion Spicy Makhana Available",
     "💪 20kg Bulk Whey Protein In Stock",
-  ];
+  ]; */
 
   return (
     <header className="fixed w-full top-0 left-0 z-50 bg-white shadow-sm">
-      <div
+      {/* <div
         className="w-full bg-yellow-900 text-white overflow-hidden"
         role="region"
         aria-label="Latest Announcements"
@@ -163,7 +163,7 @@ const Header = () => {
             ))}
           </div>
         </div>
-      </div>
+      </div> */}
 
       <nav className="max-w-7xl px-3 mx-auto" aria-label="Main Brand Navigation">
         <div className="flex justify-between items-center px-4 py-3">
@@ -193,7 +193,7 @@ const Header = () => {
               About us
             </Link>
 
-            <div
+            {/* <div
               className="relative"
               onMouseEnter={() => setOpen(true)}
               onMouseLeave={() => setOpen(false)}
@@ -230,7 +230,7 @@ const Header = () => {
                   </Link>
                 </div>
               </div>
-            </div>
+            </div> */}
 
             <div
               className="relative"
@@ -395,10 +395,11 @@ const Header = () => {
                 About Us
               </Link>
 
-              <button
+              {/* <button
                 type="button"
                 onClick={() => setMobileProduct(!mobileProduct)}
                 aria-expanded={mobileProduct}
+                
                 className="flex justify-between items-center w-full text-left font-semibold hover:text-amber-700 transition-colors cursor-pointer"
               >
                 Product
@@ -420,7 +421,7 @@ const Header = () => {
                     Fusion Spicy Makhana
                   </Link>
                 </div>
-              )}
+              )} */}
 
               <Link href="/customer/wishlist" onClick={() => setMobileOpen(false)} className="flex items-center justify-between hover:text-amber-700 transition-colors">
                 <span>My Wishlist</span>
