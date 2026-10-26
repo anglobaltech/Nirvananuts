@@ -238,7 +238,7 @@ const Header = () => {
               onMouseLeave={() => setOpenFood(false)}
             >
               <Link
-                href="/food-ingredients"
+                href="/food-ingredients/whey-protein/whey-protein-concentrate-80-instant-entc"
                 aria-haspopup="true"
                 aria-expanded={openFood}
                 className="px-3 py-2 text-lg font-medium text-black hover:scale-105 hover:text-amber-600 rounded-2xl transition-all duration-200 flex items-center gap-1 cursor-pointer"
